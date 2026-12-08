@@ -12271,6 +12271,8 @@ async function downloadCertificate() {
    Private progress  -> Firestore: ptProgress/{uid}           (only that user can read it) */
 let ptList = [], ptDone = {};
 const PT_KEY = 'vm_pt_key';
+let ptCloudKey = '';
+const ptGetKey = () => ptCloudKey || localStorage.getItem(PT_KEY) || '';
 const ptUI = { mode:'courses', tab:'pending', sort:'new', exam:'', q:'', cur:null, lt:'pending', ls:'order', editId:null };
 const ptEl = id => document.getElementById(id);
 const ptEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -12290,7 +12292,8 @@ function ptStartListeners() {
   ptList = []; ptDone = {};
   const a = db.collection('ptPlaylists').onSnapshot(s => { ptList = s.docs.map(d => ({id: d.id, ...d.data()})); ptRender(); }, e => console.error('ptPlaylists:', e));
   const b = db.collection('ptProgress').doc(currentUser.uid).onSnapshot(s => { ptDone = s.exists ? (s.data().done || {}) : {}; ptRender(); }, e => console.error('ptProgress:', e));
-  return [a, b];
+    const c = db.collection('ptConfig').doc('youtube').onSnapshot(s => { ptCloudKey = s.exists ? (s.data().key || '') : ''; }, e => console.error('ptConfig:', e));
+  return [a, b, c];
 }
 
 /* ---------- Courses | Playlists switch ---------- */
@@ -12425,7 +12428,8 @@ function ptOpenForm(id) {
   ptUI.editId = id || null; const p = id && ptList.find(x => x.id === id);
   ptEl('pt-m-title').textContent = p ? '✏️ Edit Playlist' : '▶️ Add Playlist';
   ptEl('pt-m-go').textContent = p ? 'Save Changes' : 'Add Playlist';
-  ptEl('pt-url-g').style.display = ptEl('pt-key-g').style.display = p ? 'none' : 'block';
+ ptEl('pt-url-g').style.display = p ? 'none' : 'block';
+ptEl('pt-key-g').style.display = (p || ptGetKey()) ? 'none' : 'block'
   ptEl('pt-m-url').value = ''; ptEl('pt-m-exam').value = p ? p.exam : ptUI.exam; ptEl('pt-m-sub').value = p ? p.subject : '';
   ptEl('pt-m-key').value = localStorage.getItem(PT_KEY) || ''; ptEl('pt-m-err').textContent = '';
   ptEl('pt-dl-e').innerHTML = [...new Set(ptList.map(x => x.exam))].map(x => `<option value="${ptEsc(x)}">`).join('');
@@ -12438,12 +12442,12 @@ async function ptSaveForm() {
   if (!exam || !sub) return err('Exam and subject are required.');
   try {
     if (ptUI.editId) { await db.collection('ptPlaylists').doc(ptUI.editId).update({exam, subject: sub}); closeCModal('pt-modal'); toast('✅ Saved'); return; }
-    const pid = ptPid(ptEl('pt-m-url').value), key = ptEl('pt-m-key').value.trim();
+    const pid = ptPid(ptEl('pt-m-url').value), key = ptGetKey() || ptEl('pt-m-key').value.trim();
     if (!pid) return err('No playlist ID found. The link must contain list=...');
     if (ptList.some(x => x.id === pid)) return err('This playlist is already added.');
     if (!key) return err('Enter your YouTube API key.');
     btn.disabled = true; btn.textContent = 'Fetching lectures…'; err('');
-    const r = await ptFetch(pid, key); localStorage.setItem(PT_KEY, key);
+const r = await ptFetch(pid, key); localStorage.setItem(PT_KEY, key); db.collection('ptConfig').doc('youtube').set({key});
     await db.collection('ptPlaylists').doc(pid).set({...r, exam, subject: sub, addedBy: currentUser.uid, addedByName: currentUserData?.name || 'Someone', createdAt: firebase.firestore.FieldValue.serverTimestamp()});
     closeCModal('pt-modal'); ptUI.cur = pid; ptUI.lt = 'pending'; toast('✅ Playlist added!');
     sendNotification('course', '▶️', (currentUserData?.name || 'Someone') + ' added a playlist: ' + r.title);
