@@ -7785,13 +7785,19 @@ async function getTotalFocusHours(forceRefresh) {
 // lastSeenAnnouncement won't match the new ID) will see it once again; users
 // who already saw an older one won't see it a second time for that same ID.
 // ═══════════════════════════════════════════════════════════
-const CURRENT_ANNOUNCEMENT_ID = 'mark-as-live-button';
+const CURRENT_ANNOUNCEMENT_ID = 'patha-playlists';
 const CURRENT_ANNOUNCEMENT = {
-title: '🛡️ নতুন Update: "Live Button" in Timer Section!',
-  body: `একই সাথে একই Platform এ Mock test 🧑‍💻দিচ্ছেন, logout হয়ে যাওয়ার ভয়, চিন্তা নেই এখন Timer Section এ একটা Toggle button⏹️ পাবেন, <b>যেটা Press করলে নিজেকে Live 🟢 status দেখাবে</b> — এতে অন্য User রা সহজে বুঝতে পারবে আপনি এখন Mock test দিচ্ছেন, তাই সে ভুল করেও login করবে না।<br><br>
-    Mock Test শুরু করার আগে Timer Section এ Toggle button টা ON ⏹️ করতে ভুলবেন না যেনো। <b>আপনার সাথে বাকিরাও দেখতে পাবে কে কখন Mock Test দিচ্ছে, এতে আর confusion এর কোনো জাগাই থাকবে না। Mock Test দেওয়া হয়ে গেলে Button টা OFF করতে ভুলবেন না যেনো।</b><br>
-    Timer⏲️ ট্যাবে গিয়ে একবার ঘুরে দেখে আসুন!🌿`
-    };
+  title: '▶️ নতুন Update: Patha তে "Playlists" Section!',
+  body: `এখন <b>Patha 📚</b> ট্যাবের ওপরে <b>Courses | Playlists</b> দুটো option পাবেন। YouTube এর যেকোনো Playlist এর link paste করলেই সব Lecture thumbnail, upload তারিখ আর duration সহ <b>Lecture-wise সাজানো</b> হয়ে যাবে।<br><br>
+    ✅ Lecture দেখা শেষ হলে ✓ চাপলেই <b>Complete</b> mark হবে<br>
+    📂 Playlist গুলো <b>Exam আর Subject</b> অনুযায়ী Box আকারে দেখাবে, <b>In progress / Completed</b> আলাদা<br>
+    ↕️ Exam name, নতুন-পুরনো আর Progress দিয়ে Sort করা যাবে<br>
+    ▶️ "Continue" চাপলে পরের Lecture টা সরাসরি YouTube এ খুলবে<br>
+    📈 নিজের Progress, Streak আর মোট দেখার সময় দেখার জন্য আলাদা Card আছে<br><br>
+    <b>কেউ Playlist add করলে সবাই সেটা দেখতে পাবে, কিন্তু Progress সবার নিজের — কেউ কারও Progress দেখতে পাবে না।</b> 🔒<br>
+    Playlist add করার সময় প্রথমবার YouTube API key দিতে হবে, একবার দিলেই সবার জন্য save হয়ে যাবে।<br><br>
+    Patha ট্যাবে গিয়ে একটা Playlist add করে দেখুন! 🌿`
+};
 let featureAnnouncementChecked = false;
 function checkFeatureAnnouncement() {
   if(featureAnnouncementChecked || !currentUserData) return;
@@ -12429,9 +12435,9 @@ function ptOpenForm(id) {
   ptEl('pt-m-title').textContent = p ? '✏️ Edit Playlist' : '▶️ Add Playlist';
   ptEl('pt-m-go').textContent = p ? 'Save Changes' : 'Add Playlist';
  ptEl('pt-url-g').style.display = p ? 'none' : 'block';
-ptEl('pt-key-g').style.display = (p || ptGetKey()) ? 'none' : 'block'
+ptEl('pt-key-g').style.display = (p || ptGetKey()) ? 'none' : 'block';
   ptEl('pt-m-url').value = ''; ptEl('pt-m-exam').value = p ? p.exam : ptUI.exam; ptEl('pt-m-sub').value = p ? p.subject : '';
-  ptEl('pt-m-key').value = localStorage.getItem(PT_KEY) || ''; ptEl('pt-m-err').textContent = '';
+ptEl('pt-m-key').value = ptGetKey(); ptEl('pt-m-err').textContent = '';
   ptEl('pt-dl-e').innerHTML = [...new Set(ptList.map(x => x.exam))].map(x => `<option value="${ptEsc(x)}">`).join('');
   ptEl('pt-dl-s').innerHTML = [...new Set(ptList.map(x => x.subject))].map(x => `<option value="${ptEsc(x)}">`).join('');
   openCModal('pt-modal');
@@ -12455,7 +12461,7 @@ const r = await ptFetch(pid, key); localStorage.setItem(PT_KEY, key); db.collect
   btn.disabled = false; btn.textContent = ptUI.editId ? 'Save Changes' : 'Add Playlist';
 }
 async function ptSync(id, btn) {
-  const key = localStorage.getItem(PT_KEY); if (!key) { toast('Add a playlist once to save your API key on this device'); return; }
+  const key = ptGetKey(); if (!key) { toast('Add a playlist once to save your API key on this device'); return; }
   btn.disabled = true; btn.textContent = 'Refreshing…';
   try {
     const old = ptList.find(x => x.id === id).videos.length, r = await ptFetch(id, key);
