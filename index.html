@@ -2693,6 +2693,38 @@ background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-deep) 100%);
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ═══════ PATHA · PLAYLISTS (Pathkram) ═══════ */
+.pt-tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.pt-tabs::-webkit-scrollbar{display:none}
+.pt-tab{padding:7px 15px;border-radius:99px;font-size:.82rem;font-weight:600;white-space:nowrap;cursor:pointer;border:1px solid var(--border);background:var(--bg-card);color:var(--text-secondary);transition:all .15s;flex-shrink:0}
+.pt-tab.active{background:var(--accent-purple);border-color:var(--accent-purple);color:#fff}
+.pt-tab b{margin-left:5px;color:var(--accent-gold)}
+.pt-tab.active b{color:#fff}
+.pt-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pt-bar select{width:auto;padding:6px 8px;font-size:.8rem}
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pt-grp{font-family:var(--font-head);font-size:.85rem;color:var(--accent-gold);margin:16px 0 8px;letter-spacing:1px}
+.pt-card{margin-bottom:0;cursor:pointer;overflow:hidden}
+.pt-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.65))}
+.pt-tag{position:absolute;left:8px;bottom:8px;max-width:85%;padding:2px 9px;border-radius:99px;font-size:.7rem;font-weight:700;background:rgba(0,0,0,.55);color:var(--accent-gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pt-mut{font-size:.74rem;color:var(--text-muted)}
+.pt-sum{background:linear-gradient(145deg,var(--bg-card),var(--bg-deep));border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin:12px 0 14px}
+.pt-sum-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.pt-big{font-family:var(--font-head);font-size:1.8rem;font-weight:700;color:var(--accent-gold);line-height:1.1}
+.pt-stats{display:flex;flex-direction:column;gap:2px;font-size:.78rem;color:var(--text-secondary);text-align:right}
+.pt-sum details{margin-top:10px}
+.pt-sum summary{font-size:.78rem;color:var(--text-muted);cursor:pointer}
+.pt-er{display:flex;justify-content:space-between;font-size:.78rem;color:var(--text-secondary);margin-top:8px}
+.pt-lec{display:grid;grid-template-columns:112px 1fr 40px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.pt-lec.done .pt-lt{color:var(--text-muted)}
+.pt-th{position:relative;display:block;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:var(--bg-elevated)}
+.pt-th img{width:100%;height:100%;object-fit:cover;display:block}
+.pt-th span{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.75);color:#fff;font-size:.68rem;padding:0 5px;border-radius:3px}
+.pt-lec a{color:inherit;text-decoration:none}
+.pt-lt{font-size:.88rem;font-weight:600;line-height:1.3;color:var(--text-primary);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pt-ck{width:38px;height:38px;border-radius:50%;border:2px solid var(--border-bright);background:transparent;color:transparent;font-size:1rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pt-ck.on{background:var(--accent-purple);border-color:var(--accent-purple);color:#fff}
 </style>
 </head>
 <body>
@@ -2867,6 +2899,12 @@ background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-deep) 100%);
 
   <!-- COURSES TAB -->
   <div id="tab-courses" class="tab-content">
+    <!-- PATHA MODE SWITCH: Courses | Playlists -->
+    <div class="pt-tabs" id="patha-mode-tabs">
+      <div class="pt-tab active" onclick="pathaMode('courses',this)">📚 Courses</div>
+      <div class="pt-tab" onclick="pathaMode('playlists',this)">▶️ Playlists</div>
+    </div>
+    <div id="pt-root" style="display:none"></div>
     <div id="courses-list-view">
      <div class="page-title-glow">My Courses</div>
 <div class="section-header" style="justify-content:space-between">
@@ -4083,7 +4121,24 @@ background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-deep) 100%);
     </div>
   </div>
 </div>
-
+<!-- PATHA PLAYLIST MODAL -->
+<div class="cmodal-overlay" id="pt-modal">
+  <div class="cmodal">
+    <div class="cmodal-handle"></div>
+    <div class="cmodal-header"><div class="cmodal-title" id="pt-m-title">▶️ Add Playlist</div></div>
+    <div class="cmodal-body">
+      <div class="cform-group" id="pt-url-g"><label class="cform-label">YouTube Playlist Link</label><input class="cform-input" id="pt-m-url" placeholder="https://youtube.com/playlist?list=..." inputmode="url"></div>
+      <div class="cform-group"><label class="cform-label">Exam</label><input class="cform-input" id="pt-m-exam" list="pt-dl-e" placeholder="e.g. WBCS" autocomplete="off"><datalist id="pt-dl-e"></datalist></div>
+      <div class="cform-group"><label class="cform-label">Subject</label><input class="cform-input" id="pt-m-sub" list="pt-dl-s" placeholder="e.g. History" autocomplete="off"><datalist id="pt-dl-s"></datalist></div>
+      <div class="cform-group" id="pt-key-g"><label class="cform-label">YouTube API Key</label><input class="cform-input" id="pt-m-key" placeholder="AIza..." autocomplete="off"><div style="font-size:.74rem;color:var(--text-muted);margin-top:4px">Saved only on this device. Needed only to add or refresh playlists.</div></div>
+      <div id="pt-m-err" style="color:var(--accent-red);font-size:.82rem;min-height:1.2em"></div>
+    </div>
+    <div class="cmodal-actions">
+      <button class="cbtn-secondary" onclick="closeCModal('pt-modal')">Cancel</button>
+      <button class="cbtn-primary" id="pt-m-go" style="flex:1;padding:13px;border-radius:12px;color:#fff;font-family:var(--font-body);font-size:.9rem;font-weight:700;cursor:pointer" onclick="ptSaveForm()">Add Playlist</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <!-- FIREBASE COMPAT -->
@@ -4431,7 +4486,7 @@ if(partnerData) {
     if(document.getElementById('notif-panel-overlay')?.style.display === 'flex') renderNotificationList();
   });
 
-listeners = [u1, u2, u3, u4, u5, u6, u7];
+listeners = [u1, u2, u3, u4, u5, u6, u7, ...ptStartListeners()];
 }
 
 // ═══════════════════════════════════════════
@@ -12209,5 +12264,206 @@ async function downloadCertificate() {
 }
 
 </script>
+
+<script>
+/* ═══════ PATHA · PLAYLISTS (Pathkram) ═══════
+   Shared playlists  -> Firestore: ptPlaylists/{playlistId}   (every user sees them)
+   Private progress  -> Firestore: ptProgress/{uid}           (only that user can read it) */
+let ptList = [], ptDone = {};
+const PT_KEY = 'vm_pt_key';
+const ptUI = { mode:'courses', tab:'pending', sort:'new', exam:'', q:'', cur:null, lt:'pending', ls:'order', editId:null };
+const ptEl = id => document.getElementById(id);
+const ptEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ptThumb = id => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+const ptDate = d => d ? new Date(d).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}) : '';
+const ptSec = d => (d || '').split(':').reduce((a, x) => a * 60 + (+x || 0), 0);
+const ptHM = s => s >= 3600 ? Math.floor(s / 3600) + 'h ' + Math.round(s % 3600 / 60) + 'm' : Math.round(s / 60) + 'm';
+const ptAdded = p => p.createdAt?.toMillis?.() || Date.now();
+const ptMine = p => ptDone[p.id] || {};
+const ptCnt = p => p.videos.filter(v => ptMine(p)[v.id]).length;
+const ptPct = p => p.videos.length ? Math.round(ptCnt(p) * 100 / p.videos.length) : 0;
+const ptIsDone = p => p.videos.length > 0 && ptCnt(p) === p.videos.length;
+const ptBar = n => `<div class="dq-progress-bar"><div class="dq-progress-fill" style="width:${n}%;background:var(--accent-purple)"></div></div>`;
+
+/* ---------- realtime listeners (called from startListeners) ---------- */
+function ptStartListeners() {
+  ptList = []; ptDone = {};
+  const a = db.collection('ptPlaylists').onSnapshot(s => { ptList = s.docs.map(d => ({id: d.id, ...d.data()})); ptRender(); }, e => console.error('ptPlaylists:', e));
+  const b = db.collection('ptProgress').doc(currentUser.uid).onSnapshot(s => { ptDone = s.exists ? (s.data().done || {}) : {}; ptRender(); }, e => console.error('ptProgress:', e));
+  return [a, b];
+}
+
+/* ---------- Courses | Playlists switch ---------- */
+function pathaMode(m, el) {
+  ptUI.mode = m;
+  document.querySelectorAll('#patha-mode-tabs .pt-tab').forEach(t => t.classList.toggle('active', t === el));
+  const pl = m === 'playlists';
+  ptEl('pt-root').style.display = pl ? 'block' : 'none';
+  ptEl('courses-list-view').style.display = (!pl && !currentCourseId) ? 'block' : 'none';
+  ptEl('course-detail-view').style.display = (!pl && currentCourseId) ? 'block' : 'none';
+  if (pl) ptRender();
+}
+
+/* ---------- render ---------- */
+function ptRender() {
+  if (ptUI.mode !== 'playlists') return;
+  const p = ptList.find(x => x.id === ptUI.cur);
+  if (ptUI.cur && !p) ptUI.cur = null;
+  ptEl('pt-root').innerHTML = p ? ptDetail(p) : ptHome();
+}
+function ptFill() { ptEl('pt-list').innerHTML = ptListHtml(); }
+
+function ptSummary() {
+  let t = 0, d = 0, sec = 0; const days = {}, ex = {};
+  ptList.forEach(p => p.videos.forEach(v => {
+    t++; const x = ptMine(p)[v.id], e = ex[p.exam] = ex[p.exam] || {t:0, d:0}; e.t++;
+    if (x) { d++; e.d++; sec += ptSec(v.dur); if (x > 1e11) { const k = new Date(x).toDateString(); days[k] = (days[k] || 0) + 1; } }
+  }));
+  const today = days[new Date().toDateString()] || 0, c = new Date(); let st = 0;
+  if (!days[c.toDateString()]) c.setDate(c.getDate() - 1);
+  while (days[c.toDateString()]) { st++; c.setDate(c.getDate() - 1); }
+  const pc = t ? Math.round(d * 100 / t) : 0;
+  return `<div class="pt-sum"><div class="pt-sum-top"><div><div class="pt-big">${pc}%</div><div class="pt-mut">${d}/${t} lectures · visible only to you</div></div>
+  <div class="pt-stats"><span>🔥 ${st} day streak</span><span>✅ ${today} today</span><span>⏱ ${ptHM(sec)} watched</span></div></div>${ptBar(pc)}
+  <details><summary>Progress by exam</summary>${Object.entries(ex).sort().map(([k, v]) => `<div class="pt-er"><span>${ptEsc(k)}</span><span>${v.d}/${v.t}</span></div>${ptBar(v.t ? Math.round(v.d * 100 / v.t) : 0)}`).join('') || '<div class="pt-mut" style="margin-top:8px">Nothing yet</div>'}</details></div>`;
+}
+
+function ptHome() {
+  const ex = [...new Set(ptList.map(p => p.exam))].sort();
+  return `<div class="section-header" style="justify-content:space-between"><div class="page-title-glow" style="margin:0">Playlists</div><button class="btn-add" onclick="ptOpenForm()">+ Add Playlist</button></div>`
+    + ptSummary()
+    + `<input class="cform-input" style="margin-bottom:10px" placeholder="Search playlists" value="${ptEsc(ptUI.q)}" oninput="ptUI.q=this.value;ptFill()">`
+    + (ex.length > 1 ? `<div class="pt-tabs">${['', ...ex].map(e => `<div class="pt-tab${ptUI.exam === e ? ' active' : ''}" data-e="${ptEsc(e)}" onclick="ptUI.exam=this.dataset.e;ptRender()">${e ? ptEsc(e) : 'All exams'}</div>`).join('')}</div>` : '')
+    + `<div id="pt-list">${ptListHtml()}</div>`;
+}
+
+function ptCard(p) {
+  const n = ptPct(p);
+  return `<div class="dq-course-card pt-card" onclick="ptOpen('${p.id}')"><div class="dq-course-cover" style="background:#000 url(${ptThumb(p.videos[0]?.id || '')}) center/cover"><div class="pt-shade"></div><span class="pt-tag">${ptEsc(p.exam)}</span></div>
+  <div class="dq-course-body"><div class="dq-course-name pt-clamp">${ptEsc(p.title)}</div><div class="pt-mut">${ptEsc(p.subject)} · by ${ptEsc(p.addedByName || 'Someone')}</div>
+  <div style="display:flex;justify-content:space-between;margin:8px 0 2px"><span class="pt-mut">${ptCnt(p)}/${p.videos.length} done</span><span class="pt-mut" style="font-weight:700">${n}%</span></div>${ptBar(n)}</div></div>`;
+}
+
+function ptListHtml() {
+  const q = ptUI.q.toLowerCase();
+  const base = ptList.filter(p => (!ptUI.exam || p.exam === ptUI.exam) && (!q || (p.title + ' ' + p.exam + ' ' + p.subject).toLowerCase().includes(q)));
+  const pe = base.filter(p => !ptIsDone(p)), co = base.filter(ptIsDone), cur = ptUI.tab === 'pending' ? pe : co;
+  const by = {new:(a, b) => ptAdded(b) - ptAdded(a), old:(a, b) => ptAdded(a) - ptAdded(b), prog:(a, b) => ptPct(b) - ptPct(a),
+    exam:(a, b) => a.exam.localeCompare(b.exam) || a.subject.localeCompare(b.subject) || a.title.localeCompare(b.title)};
+  cur.sort(by[ptUI.sort]);
+  let h = `<div class="pt-bar"><div class="pt-tabs" style="margin:0"><div class="pt-tab${ptUI.tab === 'pending' ? ' active' : ''}" onclick="ptUI.tab='pending';ptFill()">In progress<b>${pe.length}</b></div><div class="pt-tab${ptUI.tab === 'completed' ? ' active' : ''}" onclick="ptUI.tab='completed';ptFill()">Completed<b>${co.length}</b></div></div>
+  <select class="cform-select" onchange="ptUI.sort=this.value;ptFill()" aria-label="Sort playlists">${[['new', 'Recently added'], ['old', 'Oldest first'], ['exam', 'Exam name'], ['prog', 'Progress']].map(([k, l]) => `<option value="${k}"${ptUI.sort === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>`;
+  if (!cur.length) h += `<div class="empty-state"><div class="empty-icon">▶️</div><div class="empty-text">${!ptList.length ? 'No playlists yet. Tap + Add Playlist!' : ptUI.tab === 'pending' ? 'Nothing in progress' : 'No completed playlists yet'}</div></div>`;
+  else if (ptUI.sort === 'exam') h += [...new Set(cur.map(p => p.exam))].map(e => `<div class="pt-grp">${ptEsc(e)}</div><div class="pt-grid">${cur.filter(p => p.exam === e).map(ptCard).join('')}</div>`).join('');
+  else h += `<div class="pt-grid">${cur.map(ptCard).join('')}</div>`;
+  return h;
+}
+
+function ptDetail(p) {
+  const m = ptMine(p), pend = p.videos.filter(v => !m[v.id]).sort((a, b) => a.n - b.n), comp = p.videos.filter(v => m[v.id]);
+  const vs = (ptUI.lt === 'pending' ? pend.slice() : comp).sort(ptUI.lt === 'completed' ? (a, b) => m[b.id] - m[a.id] : ptUI.ls === 'date' ? (a, b) => new Date(a.d) - new Date(b.d) : (a, b) => a.n - b.n);
+  const url = v => `https://www.youtube.com/watch?v=${v.id}&list=${p.id}`, mine = p.addedBy === currentUser.uid, n = ptPct(p);
+  let h = `<div class="course-detail-header"><div class="back-btn" onclick="ptBack()">⬅️</div><div style="flex:1;min-width:0"><div style="font-family:'Cinzel',serif;font-size:1.05rem;color:var(--accent-gold)">${ptEsc(p.title)}</div><div class="pt-mut">${ptEsc(p.exam)} › ${ptEsc(p.subject)} · by ${ptEsc(p.addedByName || 'Someone')}</div></div>${mine ? `<button class="btn-add" style="padding:6px 10px" onclick="ptOpenForm('${p.id}')">✏️</button><button class="btn-add" style="padding:6px 10px;background:var(--accent-red)" onclick="ptDelete('${p.id}')">🗑</button>` : ''}</div>
+  <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span class="pt-mut">${ptCnt(p)}/${p.videos.length} lectures done</span><span class="pt-mut" style="font-weight:700">${n}%</span></div>${ptBar(n)}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">${pend[0] ? `<a class="btn-add" style="text-decoration:none;display:inline-block" href="${url(pend[0])}" target="_blank" rel="noopener">▶ Continue: lecture ${pend[0].n}</a>` : ''}<button class="cbtn-secondary" style="padding:8px 14px" onclick="ptSync('${p.id}',this)">↻ Refresh playlist</button></div>
+  <div class="pt-bar"><div class="pt-tabs" style="margin:0"><div class="pt-tab${ptUI.lt === 'pending' ? ' active' : ''}" onclick="ptUI.lt='pending';ptRender()">Pending<b>${pend.length}</b></div><div class="pt-tab${ptUI.lt === 'completed' ? ' active' : ''}" onclick="ptUI.lt='completed';ptRender()">Completed<b>${comp.length}</b></div></div>
+  ${ptUI.lt === 'pending' ? `<select class="cform-select" onchange="ptUI.ls=this.value;ptRender()" aria-label="Sort lectures"><option value="order"${ptUI.ls === 'order' ? ' selected' : ''}>Lecture order</option><option value="date"${ptUI.ls === 'date' ? ' selected' : ''}>Upload date</option></select>` : ''}</div>`;
+  if (!vs.length) h += `<div class="empty-state"><div class="empty-icon">${ptUI.lt === 'pending' ? '🎉' : '▶️'}</div><div class="empty-text">${ptUI.lt === 'pending' ? 'All lectures completed!' : 'Tick the circle when you finish a lecture'}</div></div>`;
+  vs.forEach(v => {
+    const d = m[v.id];
+    h += `<div class="pt-lec${d ? ' done' : ''}"><a class="pt-th" href="${url(v)}" target="_blank" rel="noopener" aria-label="Open on YouTube"><img loading="lazy" src="${ptThumb(v.id)}" alt="">${v.dur ? `<span>${v.dur}</span>` : ''}</a>
+    <div><a href="${url(v)}" target="_blank" rel="noopener"><div class="pt-lt">${v.n}. ${ptEsc(v.t)}</div></a><div class="pt-mut">Uploaded ${ptDate(v.d)}${d > 1e11 ? ' · Done ' + ptDate(d) : ''}</div></div>
+    <button class="pt-ck${d ? ' on' : ''}" onclick="ptToggle('${p.id}','${v.id}')" aria-pressed="${!!d}" aria-label="${d ? 'Mark as pending' : 'Mark as complete'}">✓</button></div>`;
+  });
+  return h;
+}
+function ptOpen(id) { ptUI.cur = id; ptUI.lt = 'pending'; ptRender(); window.scrollTo(0, 0); }
+function ptBack() { ptUI.cur = null; ptRender(); }
+
+/* ---------- mark complete (private to the signed-in user) ---------- */
+async function ptToggle(pid, vid) {
+  const y = window.scrollY, ref = db.collection('ptProgress').doc(currentUser.uid), had = (ptDone[pid] || {})[vid];
+  ptDone[pid] = ptDone[pid] || {};
+  try {
+    if (had) { delete ptDone[pid][vid]; ptRender(); await ref.update({['done.' + pid + '.' + vid]: firebase.firestore.FieldValue.delete()}); }
+    else { const t = Date.now(); ptDone[pid][vid] = t; ptRender(); await ref.set({done: {[pid]: {[vid]: t}}}, {merge: true}); }
+  } catch (e) { toast('❌ ' + e.message); }
+  window.scrollTo(0, y);
+}
+
+/* ---------- YouTube API ---------- */
+async function ptApi(path, p, key) {
+  const u = new URL('https://www.googleapis.com/youtube/v3/' + path);
+  u.search = new URLSearchParams({...p, key});
+  const r = await fetch(u), j = await r.json();
+  if (!r.ok) throw new Error(j.error?.message || 'YouTube API error');
+  return j;
+}
+function ptFmtDur(iso) {
+  const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso || ''); if (!m) return '';
+  const h = +m[1] || 0, mi = +m[2] || 0, s = +m[3] || 0, p = n => String(n).padStart(2, '0');
+  return h ? `${h}:${p(mi)}:${p(s)}` : `${mi}:${p(s)}`;
+}
+function ptPid(u) { try { return new URL(u.trim()).searchParams.get('list'); } catch { return /^(PL|UU|OL|FL)[\w-]+$/.test(u.trim()) ? u.trim() : null; } }
+async function ptFetch(pid, key) {
+  const meta = await ptApi('playlists', {part: 'snippet', id: pid}, key);
+  if (!meta.items?.length) throw new Error('Playlist not found. It may be private.');
+  let items = [], tok = '';
+  do { const j = await ptApi('playlistItems', {part: 'snippet,contentDetails', playlistId: pid, maxResults: 50, ...(tok && {pageToken: tok})}, key); items.push(...j.items); tok = j.nextPageToken; } while (tok);
+  items = items.filter(i => !['Private video', 'Deleted video'].includes(i.snippet.title));
+  const dur = {};
+  for (let i = 0; i < items.length; i += 50) {
+    const j = await ptApi('videos', {part: 'contentDetails', id: items.slice(i, i + 50).map(x => x.contentDetails.videoId).join(',')}, key);
+    j.items.forEach(v => dur[v.id] = v.contentDetails.duration);
+  }
+  return {title: meta.items[0].snippet.title, channel: meta.items[0].snippet.channelTitle || '',
+    videos: items.map((i, n) => ({id: i.contentDetails.videoId, t: i.snippet.title, n: n + 1, d: i.contentDetails.videoPublishedAt || i.snippet.publishedAt || '', dur: ptFmtDur(dur[i.contentDetails.videoId])}))};
+}
+
+/* ---------- add / edit / refresh / delete ---------- */
+function ptOpenForm(id) {
+  ptUI.editId = id || null; const p = id && ptList.find(x => x.id === id);
+  ptEl('pt-m-title').textContent = p ? '✏️ Edit Playlist' : '▶️ Add Playlist';
+  ptEl('pt-m-go').textContent = p ? 'Save Changes' : 'Add Playlist';
+  ptEl('pt-url-g').style.display = ptEl('pt-key-g').style.display = p ? 'none' : 'block';
+  ptEl('pt-m-url').value = ''; ptEl('pt-m-exam').value = p ? p.exam : ptUI.exam; ptEl('pt-m-sub').value = p ? p.subject : '';
+  ptEl('pt-m-key').value = localStorage.getItem(PT_KEY) || ''; ptEl('pt-m-err').textContent = '';
+  ptEl('pt-dl-e').innerHTML = [...new Set(ptList.map(x => x.exam))].map(x => `<option value="${ptEsc(x)}">`).join('');
+  ptEl('pt-dl-s').innerHTML = [...new Set(ptList.map(x => x.subject))].map(x => `<option value="${ptEsc(x)}">`).join('');
+  openCModal('pt-modal');
+}
+async function ptSaveForm() {
+  const err = m => { ptEl('pt-m-err').textContent = m; }, btn = ptEl('pt-m-go');
+  const exam = ptEl('pt-m-exam').value.trim(), sub = ptEl('pt-m-sub').value.trim();
+  if (!exam || !sub) return err('Exam and subject are required.');
+  try {
+    if (ptUI.editId) { await db.collection('ptPlaylists').doc(ptUI.editId).update({exam, subject: sub}); closeCModal('pt-modal'); toast('✅ Saved'); return; }
+    const pid = ptPid(ptEl('pt-m-url').value), key = ptEl('pt-m-key').value.trim();
+    if (!pid) return err('No playlist ID found. The link must contain list=...');
+    if (ptList.some(x => x.id === pid)) return err('This playlist is already added.');
+    if (!key) return err('Enter your YouTube API key.');
+    btn.disabled = true; btn.textContent = 'Fetching lectures…'; err('');
+    const r = await ptFetch(pid, key); localStorage.setItem(PT_KEY, key);
+    await db.collection('ptPlaylists').doc(pid).set({...r, exam, subject: sub, addedBy: currentUser.uid, addedByName: currentUserData?.name || 'Someone', createdAt: firebase.firestore.FieldValue.serverTimestamp()});
+    closeCModal('pt-modal'); ptUI.cur = pid; ptUI.lt = 'pending'; toast('✅ Playlist added!');
+    sendNotification('course', '▶️', (currentUserData?.name || 'Someone') + ' added a playlist: ' + r.title);
+  } catch (e) { err(e.message); }
+  btn.disabled = false; btn.textContent = ptUI.editId ? 'Save Changes' : 'Add Playlist';
+}
+async function ptSync(id, btn) {
+  const key = localStorage.getItem(PT_KEY); if (!key) { toast('Add a playlist once to save your API key on this device'); return; }
+  btn.disabled = true; btn.textContent = 'Refreshing…';
+  try {
+    const old = ptList.find(x => x.id === id).videos.length, r = await ptFetch(id, key);
+    await db.collection('ptPlaylists').doc(id).update({title: r.title, channel: r.channel, videos: r.videos});
+    const n = r.videos.length - old; toast(n > 0 ? `✅ ${n} new lectures added` : 'Already up to date');
+  } catch (e) { toast('❌ ' + e.message); }
+  btn.disabled = false; btn.textContent = '↻ Refresh playlist';
+}
+async function ptDelete(id) {
+  if (!confirm('Delete this playlist for everyone? Each person\'s progress on it will be lost.')) return;
+  try { await db.collection('ptPlaylists').doc(id).delete(); ptUI.cur = null; toast('Playlist deleted'); } catch (e) { toast('❌ ' + e.message); }
+}
+</script>   
 </body>
 </html>
