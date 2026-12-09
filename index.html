@@ -2725,6 +2725,30 @@ background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-deep) 100%);
 .pt-lt{font-size:.88rem;font-weight:600;line-height:1.3;color:var(--text-primary);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pt-ck{width:38px;height:38px;border-radius:50%;border:2px solid var(--border-bright);background:transparent;color:transparent;font-size:1rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .pt-ck.on{background:var(--accent-purple);border-color:var(--accent-purple);color:#fff}
+/* ═══════ EXAM ↔ PLAYLIST LINK ═══════ */
+.pt-pick{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;transition:background .12s;border-bottom:1px solid var(--border);font-size:.88rem;color:var(--text-primary)}
+.pt-pick:last-child{border-bottom:none}
+.pt-pick:hover{background:var(--bg-hover)}
+.pt-pick.selected{background:rgba(124,92,191,.1)}
+.pt-pick small{display:block;color:var(--text-muted);font-size:.72rem}
+.pt-pick-ck{width:18px;height:18px;border-radius:5px;flex-shrink:0;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:transparent;transition:all .15s}
+.pt-pick.selected .pt-pick-ck{background:var(--accent-purple);border-color:var(--accent-purple);color:#fff}
+
+/* ═══════ WEEKLY GUILD CHALLENGES (multi) ═══════ */
+.wc-row{padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}
+.wc-row:first-child{border-top:none}
+.wc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.86rem;font-weight:700;color:var(--text-primary)}
+.wc-pct{font-size:.78rem;color:var(--accent-gold)}
+.wc-sub{font-size:.74rem;color:var(--text-secondary);margin:3px 0 6px;line-height:1.4}
+.wc-claim{margin-top:7px;background:linear-gradient(120deg,var(--accent-purple),var(--accent-gold));border:none;color:#16120a;font-weight:700;font-size:.78rem;padding:6px 14px;border-radius:99px;cursor:pointer}
+.wc-done{margin-top:6px;font-size:.74rem;font-weight:700;color:var(--accent-green,#88b394)}
+.wc-mrow{display:flex;align-items:center;gap:8px;padding:10px 12px;margin-bottom:8px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px}
+.wc-mt{font-size:.88rem;font-weight:700;color:var(--text-primary)}
+.wc-ms{font-size:.76rem;color:var(--text-muted)}
+.wc-ib{background:none;border:1px solid var(--border);border-radius:8px;padding:5px 9px;cursor:pointer;font-size:.9rem}
+.wc-lock{font-size:1rem}
+.wc-input{width:100%;background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);padding:11px 14px;font-size:.9rem;outline:none;font-family:Inter,sans-serif}
+
 </style>
 </head>
 <body>
@@ -2831,15 +2855,14 @@ background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-deep) 100%);
       </div>
       <div class="home-goal-edit">Edit</div>
     </div>
-    <div class="home-goal-card home-challenge-highlight" id="home-challenge-card">
-      <div class="home-goal-icon">⚔️</div>
-      <div style="flex:1">
-        <div class="home-goal-label">🏯 Weekly Guild Challenge</div>
-        <div class="home-goal-text" id="home-challenge-text">Loading challenge...</div>
-        <div class="dq-progress-bar" style="margin-top:7px"><div class="dq-progress-fill" id="home-challenge-fill" style="width:0%;background:linear-gradient(90deg,var(--accent-purple),var(--accent-cyan))"></div></div>
-        <div class="home-challenge-meta" id="home-challenge-meta"></div>
+   <div class="home-goal-card home-challenge-highlight" id="home-challenge-card" style="flex-direction:column;align-items:stretch">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <div class="home-goal-icon">⚔️</div>
+        <div style="flex:1"><div class="home-goal-label">🏯 Weekly Guild Challenges</div></div>
+        <div class="home-goal-edit" onclick="openChallengeModal()">Manage</div>
       </div>
-      <div class="home-goal-edit" id="home-challenge-action">Edit</div>
+      <div id="home-challenge-list"><div class="home-goal-text">Loading challenges...</div></div>
+      <div class="home-challenge-meta" id="home-challenge-meta"></div>
     </div>
    <div class="profile-stats-grid" style="margin-bottom:14px">
       <div class="profile-stat-block"><div class="psb-val" id="stat-overall-tasks">0</div><div class="psb-lbl">TOTAL TASKS</div></div>
@@ -4020,6 +4043,17 @@ background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-deep) 100%);
         </div>
         <div id="em-selected-chips" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px"></div>
       </div>
+      <div class="cform-group">
+        <label class="cform-label">Link Playlists</label>
+        <div class="ccourse-dropdown-wrap">
+          <div class="ccourse-dropdown-trigger" onclick="ptExamDropdown()">
+            <span id="em-pl-trigger-label">Select playlists to link</span>
+            <span id="em-pl-arrow" style="font-size:12px;color:var(--text-muted);transition:transform 0.2s">▾</span>
+          </div>
+          <div class="ccourse-dropdown-list" id="em-pl-list" style="display:none"></div>
+        </div>
+        <div id="em-pl-chips" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px"></div>
+      </div>
       <div class="cform-group"><label class="cform-label">Notes</label><textarea class="cform-textarea" id="em-notes" placeholder="Syllabus, tips..."></textarea></div>
     </div>
     <div class="cmodal-actions">
@@ -4046,14 +4080,20 @@ background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-deep) 100%);
 <div class="modal-overlay" id="challenge-modal">
   <div class="modal goal-modal-wrap">
     <button class="modal-close" onclick="closeModal('challenge-modal')">✕</button>
-    <div class="modal-title">⚔️ Weekly Guild Challenge</div>
-    <div class="form-group">
-      <label>COMBINED STUDY HOURS TARGET (THIS WEEK)</label>
-      <input type="number" id="cm-hours" min="1" step="0.5" style="width:100%;background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);padding:11px 14px;font-size: 0.9rem;outline:none;font-family:Inter,sans-serif" placeholder="e.g. 25">
-      <div style="font-size: 0.76rem;color:var(--text-muted);margin-top:8px;line-height:1.5">Set a combined hours goal for everyone in your guild this week (based on completed Task hours only). Hit it together and everyone can claim a <b>+20 pts</b> bonus — but only after each person taps Claim (no auto-reward).</div>
-      <div style="font-size: 0.72rem;color:var(--text-muted);margin-top:6px;line-height:1.5">⚠️ Max <b>3 edits</b> per week. Once completed, a new challenge can't be set until both guildmates claim their reward.</div>
+    <div class="modal-title">⚔️ Weekly Guild Challenges</div>
+    <div style="font-size:.76rem;color:var(--text-muted);margin-bottom:12px;line-height:1.5">Pick up to <b>3 challenges</b> for this week. Everything is counted <b>combined</b> for the whole guild. Each completed challenge gives <b>+20 pts</b> to every guildmate, after they tap Claim.</div>
+    <div id="wc-m-list"></div>
+    <div id="wc-m-form" class="form-group">
+      <label id="wc-m-formtitle">ADD A CHALLENGE</label>
+      <select id="wc-m-type" class="wc-input" style="margin-bottom:8px" onchange="wcTypeChanged()"></select>
+      <input type="number" id="wc-m-target" class="wc-input" min="1" step="1" placeholder="Target">
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn-primary" style="flex:1;padding:11px;font-weight:700" id="wc-m-save" onclick="wcSave()">Add Challenge</button>
+        <button class="btn-primary" style="padding:11px 14px;background:var(--bg-elevated);color:var(--text-primary);border:1px solid var(--border);display:none" id="wc-m-cancel" onclick="wcCancelEdit()">Cancel</button>
+      </div>
     </div>
-   <button class="btn-primary" style="width: 100%; padding: 12px; margin-top: 10px; font-size: 0.95rem; font-weight: 700;" onclick="saveWeeklyChallenge()">Set Challenge</button>
+    <button class="btn-primary" style="width:100%;padding:12px;margin-top:6px;font-weight:700;background:var(--bg-elevated);color:var(--text-primary);border:1px dashed var(--accent-purple)" onclick="wcRandom()">🎲 Random Challenges</button>
+    <div id="wc-m-note" style="font-size:.72rem;color:var(--text-muted);margin-top:10px;line-height:1.5"></div>
   </div>
 </div>
 
@@ -5857,9 +5897,7 @@ function renderExamCard(e){
   const col=e.color||'#7c5cbf';
   const daysN=daysUntil(e.date);
   const daysLabel=daysN===null?'No date':daysN<0?`${Math.abs(daysN)}d ago`:daysN===0?'TODAY!':daysN+'d left';
-  const linkedCourseIds=e.linkedCourses||[];
-  const linkedCourses=DB.courses.filter(c=>linkedCourseIds.includes(c.id));
-  const totalPct=linkedCourses.length?Math.round(linkedCourses.reduce((s,c)=>{const all=DB.assignments.filter(a=>a.courseId===c.id);return s+(all.length?all.filter(a=>isAssignmentDoneByMe(a)).length/all.length*100:0);},0)/linkedCourses.length):0;
+  const prog=examProgress(e),linkedCourses=prog.courses,linkedPlaylists=prog.playlists,totalPct=prog.pct;
   return`<div class="dq-exam-card" onclick="openExamModal('${e.id}')">
     <div class="dq-exam-cover" style="background:linear-gradient(135deg,${col}40,${col}15);position:relative">
       <div style="position:absolute;inset:0;background:linear-gradient(135deg,${col}30,transparent)"></div>
@@ -5872,17 +5910,17 @@ function renderExamCard(e){
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
         ${e.date?`<span style="font-size: 0.76rem;font-weight:700;padding:3px 10px;border-radius:6px;color:${daysN!==null&&daysN<0?'var(--accent-red)':daysN!==null&&daysN<=30?'var(--accent-orange)':'var(--accent-green)'};border:1px solid ${daysN!==null&&daysN<0?'rgba(224,85,85,0.3)':'rgba(76,175,130,0.3)'};background:${daysN!==null&&daysN<0?'rgba(224,85,85,0.1)':'rgba(76,175,130,0.1)'}">📅 ${formatDateEN(e.date)} · ${daysLabel}</span>`:''}
       </div>
-      ${linkedCourses.length?`
+      ${prog.n?`
         <details class="dq-linked-courses-dropdown" onclick="event.stopPropagation()">
-          <summary>📚 ${linkedCourses.length} course${linkedCourses.length>1?'s':''} linked</summary>
-          <div class="dq-dropdown-chips">${linkedCourses.map(c=>`<span class="dq-course-link-chip">● ${c.name}</span>`).join('')}</div>
+          <summary>📚 ${linkedCourses.length} course${linkedCourses.length!==1?'s':''} · ▶️ ${linkedPlaylists.length} playlist${linkedPlaylists.length!==1?'s':''} linked</summary>
+          <div class="dq-dropdown-chips">${linkedCourses.map(c=>`<span class="dq-course-link-chip">● ${c.name}</span>`).join('')}${linkedPlaylists.map(p=>`<span class="dq-course-link-chip">▶ ${ptEsc(p.title)}</span>`).join('')}</div>
         </details>
         <div style="display:flex;justify-content:space-between;margin-bottom:4px">
           <span style="font-size: 0.74rem;color:var(--text-muted)">Overall Progress</span>
           <span style="font-size: 0.74rem;font-weight:700;color:var(--text-secondary)">${totalPct}%</span>
         </div>
         <div class="dq-progress-bar"><div class="dq-progress-fill" style="width:${totalPct}%;background:${col}"></div></div>
-      `:`<div style="font-size: 0.79rem;color:var(--text-muted);font-style:italic">No courses linked yet</div>`}
+      `:`<div style="font-size: 0.79rem;color:var(--text-muted);font-style:italic">No courses or playlists linked yet</div>`}
     </div>
   </div>`;
 }
@@ -5891,21 +5929,19 @@ function renderExamListItem(e){
   const col=e.color||'#7c5cbf';
   const daysN=daysUntil(e.date);
   const daysLabel=daysN===null?'No date':daysN<0?`${Math.abs(daysN)}d ago`:daysN===0?'TODAY!':daysN+'d left';
-  const linkedCourseIds=e.linkedCourses||[];
-  const linkedCourses=DB.courses.filter(c=>linkedCourseIds.includes(c.id));
-  const totalPct=linkedCourses.length?Math.round(linkedCourses.reduce((s,c)=>{const all=DB.assignments.filter(a=>a.courseId===c.id);return s+(all.length?all.filter(a=>isAssignmentDoneByMe(a)).length/all.length*100:0);},0)/linkedCourses.length):0;
+  const prog=examProgress(e),linkedCourses=prog.courses,linkedPlaylists=prog.playlists,totalPct=prog.pct;
   return `<div class="tcard" onclick="openExamModal('${e.id}')">
     <div class="tcard-top">
       <div class="tcard-left">
         <div class="tcard-name">${getExamStatusEmoji(e.status)} ${e.name}</div>
         <div class="tcard-meta">
           ${e.date ? `<span>📅 ${formatDateEN(e.date)} · ${daysLabel}</span>` : ''}
-          ${linkedCourses.length ? `<span>📚 ${linkedCourses.length} course${linkedCourses.length>1?'s':''} linked</span>` : ''}
+          ${prog.n ? `<span>📚 ${linkedCourses.length} · ▶️ ${linkedPlaylists.length} linked</span>` : ''}
         </div>
       </div>
       <span class="cstatus-chip ${getExamStatusCls(e.status)}">${e.status || 'Not Started'}</span>
     </div>
-    ${linkedCourses.length ? `<div class="dq-progress-bar"><div class="dq-progress-fill" style="width:${totalPct}%;background:${col}"></div></div>` : ''}
+    ${prog.n ? `<div class="dq-progress-bar"><div class="dq-progress-fill" style="width:${totalPct}%;background:${col}"></div></div>` : ''}
   </div>`;
 }
 
@@ -5995,7 +6031,7 @@ function toggleCourseDropdown(){
 async function saveExam(){
   const name=document.getElementById('em-name').value.trim();if(!name)return toast('Exam name required');
   const linked=Array.from(document.querySelectorAll('.ccourse-dropdown-item.selected')).map(el=>el.id.replace('eck-',''));
-  const data={name,date:document.getElementById('em-date').value,year:document.getElementById('em-year').value,status:getCsegVal('em-status-group'),color:selectedExamColor,notes:document.getElementById('em-notes').value.trim(),linkedCourses:linked};
+  const data={name,date:document.getElementById('em-date').value,year:document.getElementById('em-year').value,status:getCsegVal('em-status-group'),color:selectedExamColor,notes:document.getElementById('em-notes').value.trim(),linkedCourses:linked,linkedPlaylists:ptExamPicked()};
   if(editingExamId){
     await db.collection('exams').doc(editingExamId).update(data);playSFX('success');toast('✅ Exam updated!');
  }else{
@@ -11034,17 +11070,9 @@ async function initAdvancedAnalytics() {
 
   allExams.slice(0, 4).forEach(ex => {
     examLabels.push(ex.name);
-    const linkedCourseIds = ex.linkedCourses || [];
-    
-    // এই এক্সামের সাথে যুক্ত সব কোর্সের অ্যাসাইনমেন্টগুলো ফিল্টার করছি
-    const relatedAssignments = DB.assignments.filter(a => linkedCourseIds.includes(a.courseId));
-    
-    // অ্যাসাইনমেন্টের Progress (Done vs Pending) ক্যালকুলেট করা
-    const doneCount = relatedAssignments.filter(a => isAssignmentDoneByMe(a)).length;
-    const pendingCount = relatedAssignments.length - doneCount;
-    
-    doneAssignments.push(doneCount);
-    pendingAssignments.push(pendingCount);
+       const pr = examProgress(ex);
+    doneAssignments.push(pr.done);
+    pendingAssignments.push(pr.total - pr.done);
   });
 
   const ctxStack = document.getElementById('examStackChart');
@@ -11070,7 +11098,7 @@ async function initAdvancedAnalytics() {
     });
   }
 
-  // --- Weekly Guild Challenge History (Target vs Achieved, last 10 weeks) ---
+  // --- Weekly Guild Challenge History (challenges set vs completed, last 10 weeks) ---
   try {
     const wcSnap = await db.collection('weeklyChallenges').get();
     const wcDocs = wcSnap.docs
@@ -11078,37 +11106,28 @@ async function initAdvancedAnalytics() {
       .sort((a, b) => a.id.localeCompare(b.id))
       .slice(-10);
 
-    const wcLabels = [];
-    const wcTarget = [];
-    const wcAchieved = [];
-    const wcAchievedColors = []; // distinct color when that week's target was actually reached
-    const wcStatus = []; // for the summary line below the chart
-    let wcCompletedCount = 0;
+    const wcLabels = [], wcSet = [], wcDone = [], wcStatus = [];
+    let wcCompletedCount = 0, wcTotalCount = 0;
 
-    for(const doc of wcDocs) {
-      const monDate = new Date(doc.id + 'T00:00:00');
-      const sunDate = new Date(monDate.getTime() + 6 * 86400000 + (23 * 3600 + 59 * 60 + 59) * 1000);
-      const perUser = await computeContributionsForRange(monDate.getTime(), sunDate.getTime());
-      const achieved = Object.values(perUser).reduce((a, b) => a + b, 0);
-      const target = doc.targetHours || 0;
-      const reached = achieved >= target && target > 0;
-      wcLabels.push(monDate.toLocaleDateString('en-US', { day: 'numeric', month: 'short' }));
-      wcTarget.push(target);
-      wcAchieved.push(Number(achieved.toFixed(1)));
-      wcAchievedColors.push(reached ? '#e5c07b' : '#88b394'); // gold = target reached, green = not yet
-      if(reached) wcCompletedCount++;
-      const fullyClaimed = isChallengeFullyClaimed(doc);
-      wcStatus.push(reached ? (fullyClaimed ? '✅ Completed & claimed' : '🔒 Completed, awaiting claim') : '— Not reached');
-    }
+    wcDocs.forEach(doc => {
+      const arr = wcFromDoc(doc);
+      const done = arr.filter(c => c.done).length;
+      wcLabels.push(new Date(doc.id + 'T00:00:00').toLocaleDateString('en-US', { day: 'numeric', month: 'short' }));
+      wcSet.push(arr.length);
+      wcDone.push(done);
+      wcCompletedCount += done;
+      wcTotalCount += arr.length;
+      wcStatus.push(arr.length ? `${done}/${arr.length} challenges completed` : 'No challenges set');
+    });
 
     const summaryEl = document.getElementById('weekly-challenge-summary');
     if(summaryEl) {
       summaryEl.textContent = wcDocs.length
-        ? `Last ${wcDocs.length} week(s) shown · 🟡 gold bar = target reached · 🟢 green bar = not reached`
+        ? `Last ${wcDocs.length} week(s) shown · 🟡 gold bar = challenges set · 🟢 green bar = completed`
         : 'No guild challenges set yet';
     }
     const badgeEl = document.getElementById('weekly-challenge-completed-badge');
-    if(badgeEl) badgeEl.textContent = `✅ ${wcCompletedCount}/${wcDocs.length} completed`;
+    if(badgeEl) badgeEl.textContent = `✅ ${wcCompletedCount}/${wcTotalCount} completed`;
 
     const ctxWeeklyChallenge = document.getElementById('weeklyChallengeChart');
     if(ctxWeeklyChallenge) {
@@ -11117,15 +11136,15 @@ async function initAdvancedAnalytics() {
         data: {
           labels: wcLabels.length ? wcLabels : ['No Data'],
           datasets: [
-            { label: 'Target (h)', data: wcTarget.length ? wcTarget : [0], backgroundColor: 'rgba(229,192,123,0.35)', borderColor: '#e5c07b', borderWidth: 1.5 },
-            { label: 'Achieved (h)', data: wcAchieved.length ? wcAchieved : [0], backgroundColor: wcAchievedColors.length ? wcAchievedColors : ['#88b394'] }
+            { label: 'Challenges set', data: wcSet.length ? wcSet : [0], backgroundColor: 'rgba(229,192,123,0.35)', borderColor: '#e5c07b', borderWidth: 1.5 },
+            { label: 'Completed', data: wcDone.length ? wcDone : [0], backgroundColor: '#88b394' }
           ]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
           scales: {
             x: { grid: { display: false }, ticks: { color: textColor, font: { size: 11 } } },
-            y: { grid: { color: gridColor }, ticks: { color: textColor } }
+            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor, stepSize: 1 } }
           },
           plugins: {
             legend: { position: 'bottom', labels: { color: textColor } },
@@ -11133,7 +11152,7 @@ async function initAdvancedAnalytics() {
               callbacks: {
                 afterBody: (items) => {
                   const i = items[0]?.dataIndex;
-                  return i !== undefined && wcStatus[i] ? 'Status: ' + wcStatus[i] : '';
+                  return i !== undefined && wcStatus[i] ? wcStatus[i] : '';
                 }
               }
             }
@@ -11143,7 +11162,6 @@ async function initAdvancedAnalytics() {
     }
   } catch(e) { console.error('Weekly Guild Challenge history chart failed:', e); }
 }
-
 // --- ৫. Productivity Score (Journal) 30-Day Trend ---
 async function loadScoreTrendChart() {
   if (!currentUser) return;
@@ -12315,6 +12333,7 @@ function pathaMode(m, el) {
 
 /* ---------- render ---------- */
 function ptRender() {
+  if (document.getElementById('exams-list')) refreshExamsList();
   if (ptUI.mode !== 'playlists') return;
   const p = ptList.find(x => x.id === ptUI.cur);
   if (ptUI.cur && !p) ptUI.cur = null;
@@ -12475,5 +12494,296 @@ async function ptDelete(id) {
   try { await db.collection('ptPlaylists').doc(id).delete(); ptUI.cur = null; toast('Playlist deleted'); } catch (e) { toast('❌ ' + e.message); }
 }
 </script>   
+<script>
+/* ═══════ EXAM ↔ PLAYLIST LINK ═══════
+   exam.linkedPlaylists = [playlistId, ...]   (stored in the shared exam doc)
+   Readiness = average % of every linked course AND every linked playlist (each counts equally),
+   using the signed-in user's own progress. */
+let ptExamSel = new Set();
+
+function examProgress(e) {
+  const courses = DB.courses.filter(c => (e.linkedCourses || []).includes(c.id));
+  const playlists = ptList.filter(p => (e.linkedPlaylists || []).includes(p.id));
+  let sum = 0, done = 0, total = 0;
+  courses.forEach(c => {
+    const all = DB.assignments.filter(a => a.courseId === c.id), d = all.filter(a => isAssignmentDoneByMe(a)).length;
+    sum += all.length ? d / all.length * 100 : 0; done += d; total += all.length;
+  });
+  playlists.forEach(p => { sum += ptPct(p); done += ptCnt(p); total += p.videos.length; });
+  const n = courses.length + playlists.length;
+  return {n, courses, playlists, pct: n ? Math.round(sum / n) : 0, done, total};
+}
+const ptExamPicked = () => [...ptExamSel];
+
+function ptExamListRender() {
+  const sorted = [...ptList].sort((a, b) => a.exam.localeCompare(b.exam) || a.title.localeCompare(b.title));
+  ptEl('em-pl-list').innerHTML = sorted.length
+    ? sorted.map(p => `<div class="pt-pick${ptExamSel.has(p.id) ? ' selected' : ''}" onclick="ptExamToggle('${p.id}')"><div class="pt-pick-ck">✓</div><span>${ptEsc(p.title)}<small>${ptEsc(p.exam)} · ${ptEsc(p.subject)} · ${p.videos.length} lectures</small></span></div>`).join('')
+    : '<div style="padding:12px 14px;font-size:.82rem;color:var(--text-muted)">No playlists added yet</div>';
+  const sel = ptList.filter(p => ptExamSel.has(p.id));
+  ptEl('em-pl-trigger-label').textContent = ptExamSel.size ? ptExamSel.size + ' playlist' + (ptExamSel.size > 1 ? 's' : '') + ' selected' : 'Select playlists to link';
+  ptEl('em-pl-chips').innerHTML = sel.map(p => `<span class="clinked-chip">▶ ${ptEsc(p.title)}</span>`).join('');
+}
+function ptExamToggle(id) { ptExamSel.has(id) ? ptExamSel.delete(id) : ptExamSel.add(id); ptExamListRender(); }
+function ptExamDropdown() {
+  const l = ptEl('em-pl-list'), open = l.style.display !== 'none';
+  l.style.display = open ? 'none' : 'block'; ptEl('em-pl-arrow').style.transform = open ? '' : 'rotate(180deg)';
+}
+
+/* open the exam modal as before, then fill the playlist picker */
+const ptOrigOpenExamModal = openExamModal;
+openExamModal = function (id) {
+  ptOrigOpenExamModal(id);
+  const e = id && allExams.find(x => x.id === id);
+  ptExamSel = new Set(e ? (e.linkedPlaylists || []) : []);
+  ptExamListRender();
+  ptEl('em-pl-list').style.display = 'none'; ptEl('em-pl-arrow').style.transform = '';
+};
+</script>
+<script>
+/* ═══════ WEEKLY GUILD CHALLENGES — up to 3 per week, combined metrics ═══════
+   weeklyChallenges/{weekId}  -> { challenges:[{id,type,target,claimedBy[],done,doneAt}], editCount, ... }
+   weeklyStats/{weekId_uid}   -> each user's own weekly COUNTS only (trees, apples, focus seconds,
+                                 completed courses/playlists + week-start baseline). Nothing else is shared.
+   Redefines (overrides) the old single-challenge functions. */
+const WC_MAX = 3;
+const WC_TYPES = {
+  taskHours:  {icon: '⏱', label: 'Completed task hours',          unit: 'h', rand: [8, 30]},
+  taskCount:  {icon: '✅', label: 'Completed tasks',               unit: '',  rand: [8, 25]},
+  trees:      {icon: '🌲', label: 'Trees planted',                 unit: '',  rand: [5, 20]},
+  apples:     {icon: '🍎', label: 'Apples collected',              unit: '',  rand: [3, 15]},
+  focusHours: {icon: '🔥', label: 'Focus hours (Timer)',           unit: 'h', rand: [6, 25]},
+  courses:    {icon: '📚', label: 'Courses & playlists completed', unit: '',  rand: [1, 3]}
+};
+let wcStats = {}, wcStatsReady = false, wcLogsReady = false, wcLastPub = '', wcPubTimer = null, wcReadyAt = 0, wcEditing = null;
+const wcMarking = new Set();
+const wcEl = id => document.getElementById(id);
+const wcUids = () => allUsersData.length ? allUsersData.map(u => u.id) : [currentUser.uid];
+const wcName = uid => uid === currentUser.uid ? 'You' : (allUsersData.find(u => u.id === uid)?.name || 'Guildmate');
+const wcFmt = n => Number.isInteger(n) ? String(n) : n.toFixed(1);
+const wcNewId = () => 'c' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+function wcWeek() { const {mon, sun} = getCurrentWeekRange(); return {start: mon.toLocaleDateString('sv-SE'), end: sun.toLocaleDateString('sv-SE')}; }
+
+/* a week doc -> list of challenges (old single "targetHours" docs are shown as one hours challenge) */
+function wcFromDoc(d) {
+  if (!d) return [];
+  if (Array.isArray(d.challenges)) return d.challenges;
+  return d.targetHours ? [{id: 'c0', type: 'taskHours', target: d.targetHours, claimedBy: d.claimedBy || [], done: !!d.locked}] : [];
+}
+const wcList = () => wcFromDoc(currentChallenge);
+
+/* ---------- per-user numbers ---------- */
+function wcTasksWeek(uid) {
+  const {start, end} = wcWeek(); let n = 0, h = 0;
+  allTasks.forEach(t => {
+    const hr = parseFloat(t.hours) || 1;
+    (t.completions || []).forEach(c => { if (!c.endsWith('_' + uid)) return; const d = c.substring(0, 10); if (d >= start && d <= end) { n++; h += hr; } });
+  });
+  return {n, h};
+}
+function wcMyStats() {
+  const {start, end} = wcWeek(); let trees = 0, apples = 0, secs = 0;
+  (timerLogsCache || []).filter(l => l.date >= start && l.date <= end).forEach(l => {
+    if (l.completed !== false) { trees += Number(l.trees) || 0; apples += Number(l.apples) || 0; }
+    trees -= Number(l.penalty) || 0; secs += Number(l.seconds) || 0;
+  });
+  const courses = DB.courses.filter(c => { const all = DB.assignments.filter(a => a.courseId === c.id); return all.length && all.every(a => isAssignmentDoneByMe(a)); }).length;
+  return {trees: Math.max(0, Math.round(trees)), apples: Math.round(apples), focusSecs: Math.round(secs), courses, playlists: ptList.filter(ptIsDone).length};
+}
+function wcValues(type) {
+  const per = {}, me = currentUser.uid;
+  wcUids().forEach(uid => {
+    let v = 0;
+    if (type === 'taskHours') v = wcTasksWeek(uid).h;
+    else if (type === 'taskCount') v = wcTasksWeek(uid).n;
+    else {
+      const pub = wcStats[uid] || {}, s = uid === me ? {...wcMyStats(), baseCourses: pub.baseCourses, basePlaylists: pub.basePlaylists} : pub;
+      if (type === 'trees') v = s.trees || 0;
+      else if (type === 'apples') v = s.apples || 0;
+      else if (type === 'focusHours') v = (s.focusSecs || 0) / 3600;
+      else if (type === 'courses') v = Math.max(0, (s.courses || 0) - (s.baseCourses ?? s.courses ?? 0)) + Math.max(0, (s.playlists || 0) - (s.basePlaylists ?? s.playlists ?? 0));
+    }
+    per[uid] = Math.round(v * 10) / 10;
+  });
+  return {per, total: Math.round(Object.values(per).reduce((a, b) => a + b, 0) * 10) / 10};
+}
+const wcReady = () => wcStatsReady && wcLogsReady && Date.now() >= wcReadyAt;
+
+/* ---------- publish MY weekly counts (so guildmates can add them up) ---------- */
+function wcPublishSoon() { clearTimeout(wcPubTimer); wcPubTimer = setTimeout(() => wcPublish().catch(e => console.error('wcPublish:', e)), Math.max(2500, wcReadyAt - Date.now() + 500)); }
+async function wcEnsureLogs() {
+  if (wcLogsReady) return;
+  if (!timerLogsCache || !timerLogsCache.length) { const snap = await db.collection('timerLogs').where('uid', '==', currentUser.uid).limit(5000).get(); timerLogsCache = snap.docs.map(d => d.data()); }
+  wcLogsReady = true;
+}
+async function wcPublish() {
+  if (!currentUser || !wcStatsReady || Date.now() < wcReadyAt) return;
+  await wcEnsureLogs();
+  const s = wcMyStats(), mine = wcStats[currentUser.uid] || {}, weekId = getCurrentWeekId();
+  const data = {weekId, uid: currentUser.uid, trees: s.trees, apples: s.apples, focusSecs: s.focusSecs, courses: s.courses, playlists: s.playlists,
+    baseCourses: mine.baseCourses ?? s.courses, basePlaylists: mine.basePlaylists ?? s.playlists};
+  if (Object.keys(data).every(k => mine[k] === data[k])) return;
+  const sig = JSON.stringify(data); if (sig === wcLastPub) return; wcLastPub = sig;
+  await db.collection('weeklyStats').doc(weekId + '_' + currentUser.uid).set({...data, updatedAt: firebase.firestore.FieldValue.serverTimestamp()}, {merge: true});
+}
+
+/* ---------- transaction helper: read doc -> change challenges[] -> write ---------- */
+async function wcTx(fn) {
+  const ref = db.collection('weeklyChallenges').doc(getCurrentWeekId());
+  return db.runTransaction(async tx => {
+    const snap = await tx.get(ref), d = snap.exists ? snap.data() : {};
+    const arr = wcFromDoc(d).map(c => ({...c, claimedBy: [...(c.claimedBy || [])]}));
+    const out = fn(arr, d);
+    if (out.skip) return;
+    const extra = {challenges: out.arr, bonusPoints: WEEKLY_CHALLENGE_BONUS, updatedAt: firebase.firestore.FieldValue.serverTimestamp(), ...(out.extra || {})};
+    if (!snap.exists) { extra.createdAt = firebase.firestore.FieldValue.serverTimestamp(); extra.setBy = currentUser.uid; extra.editCount = extra.editCount ?? 0; }
+    tx.set(ref, extra, {merge: true});
+  });
+}
+const wcInc = () => firebase.firestore.FieldValue.increment(1);
+const wcEditsLeft = () => Math.max(0, WEEKLY_CHALLENGE_MAX_EDITS - (currentChallenge?.editCount || 0));
+
+/* ---------- home card ---------- */
+function refreshWeeklyChallenge() {
+  const box = wcEl('home-challenge-list'), meta = wcEl('home-challenge-meta');
+  if (!box || !currentUser) return;
+  const list = wcList();
+  if (!list.length) { box.innerHTML = '<div class="home-goal-text">No challenges yet — tap Manage to add up to 3, or roll random ones 🎲</div>'; if (meta) meta.textContent = ''; return; }
+  box.innerHTML = list.map(c => {
+    const T = WC_TYPES[c.type]; if (!T) return '';
+    const v = wcValues(c.type), pct = Math.min(100, Math.round(v.total / c.target * 100));
+    if (!c.done && v.total >= c.target && wcReady() && !wcMarking.has(c.id)) { wcMarking.add(c.id); wcTx(arr => { const x = arr.find(y => y.id === c.id); if (!x || x.done) return {skip: true}; x.done = true; x.doneAt = Date.now(); return {arr}; }).catch(e => { wcMarking.delete(c.id); console.error(e); }); }
+    const claimed = (c.claimedBy || []).includes(currentUser.uid);
+    const who = Object.entries(v.per).map(([uid, n]) => `${wcName(uid)}: ${wcFmt(n)}${T.unit}`).join(' · ');
+    const act = c.done ? (claimed ? '<div class="wc-done">✅ Claimed</div>' : `<button class="wc-claim" onclick="wcClaim('${c.id}')">🎁 Claim +${WEEKLY_CHALLENGE_BONUS} pts</button>`) : '';
+    return `<div class="wc-row"><div class="wc-top"><span>${T.icon} ${T.label}</span><span class="wc-pct">${wcFmt(v.total)} / ${c.target}${T.unit} · ${pct}%</span></div><div class="wc-sub">${who}</div><div class="dq-progress-bar"><div class="dq-progress-fill" style="width:${pct}%;background:${c.done ? 'linear-gradient(90deg,var(--accent-gold),var(--accent-orange))' : 'linear-gradient(90deg,var(--accent-purple),var(--accent-cyan))'}"></div></div>${act}</div>`;
+  }).join('');
+  if (meta) meta.textContent = `✏️ Edits left this week: ${wcEditsLeft()}/${WEEKLY_CHALLENGE_MAX_EDITS} · ${list.length}/${WC_MAX} challenges`;
+}
+
+/* ---------- manage modal ---------- */
+function openChallengeModal() { wcEditing = null; wcRenderModal(); openModal('challenge-modal'); }
+function wcRenderModal() {
+  const list = wcList(), full = list.length >= WC_MAX && !wcEditing, ed = wcEditing && list.find(c => c.id === wcEditing);
+  wcEl('wc-m-list').innerHTML = list.length ? list.map(c => { const T = WC_TYPES[c.type]; return `<div class="wc-mrow"><div style="flex:1"><div class="wc-mt">${T.icon} ${T.label}</div><div class="wc-ms">Target: ${c.target}${T.unit}${c.done ? ' · ✅ completed' : ''}</div></div>${c.done ? '<span class="wc-lock" title="Completed challenges are locked">🔒</span>' : `<button class="wc-ib" onclick="wcEdit('${c.id}')">✏️</button><button class="wc-ib" onclick="wcDelete('${c.id}')">🗑</button>`}</div>`; }).join('') : '<div class="wc-ms" style="text-align:center;padding:8px 0 14px">No challenges yet</div>';
+  wcEl('wc-m-form').style.display = full ? 'none' : 'block';
+  wcEl('wc-m-formtitle').textContent = ed ? 'EDIT CHALLENGE' : 'ADD A CHALLENGE';
+  wcEl('wc-m-type').innerHTML = Object.entries(WC_TYPES).map(([k, T]) => `<option value="${k}"${list.some(c => c.type === k && c.id !== wcEditing) ? ' disabled' : ''}>${T.icon} ${T.label}</option>`).join('');
+  if (ed) { wcEl('wc-m-type').value = ed.type; wcEl('wc-m-target').value = ed.target; }
+  else { const free = Object.keys(WC_TYPES).find(k => !list.some(c => c.type === k)); if (free) wcEl('wc-m-type').value = free; wcEl('wc-m-target').value = ''; }
+  wcEl('wc-m-save').textContent = ed ? 'Save Changes' : 'Add Challenge';
+  wcEl('wc-m-cancel').style.display = ed ? 'block' : 'none';
+  wcTypeChanged();
+  wcEl('wc-m-note').innerHTML = `✏️ Edits left this week: <b>${wcEditsLeft()}/${WEEKLY_CHALLENGE_MAX_EDITS}</b> (editing a target or re-rolling random challenges uses 1 edit; adding and deleting are free). Completed challenges are locked.<br>🔒 Only your weekly <b>counts</b> are shared with your guild — never your course/playlist progress details.`;
+}
+function wcTypeChanged() {
+  const T = WC_TYPES[wcEl('wc-m-type').value]; if (!T) return;
+  wcEl('wc-m-target').placeholder = `Target ${T.unit ? '(' + T.unit + ')' : ''} e.g. ${Math.round((T.rand[0] + T.rand[1]) / 2)}`;
+}
+function wcEdit(id) { wcEditing = id; wcRenderModal(); }
+function wcCancelEdit() { wcEditing = null; wcRenderModal(); }
+
+async function wcSave() {
+  const type = wcEl('wc-m-type').value, raw = parseFloat(wcEl('wc-m-target').value);
+  if (!WC_TYPES[type] || !raw || raw <= 0) { toast('❌ Enter a valid target'); return; }
+  const target = Math.max(1, Math.round(raw));
+  const editId = wcEditing;
+  try {
+    await wcTx((arr, d) => {
+      if (arr.some(c => c.type === type && c.id !== editId)) throw new Error('This challenge type is already added');
+      if (editId) {
+        const c = arr.find(x => x.id === editId);
+        if (!c) throw new Error('Challenge not found');
+        if (c.done) throw new Error('Completed challenges are locked');
+        if ((d.editCount || 0) >= WEEKLY_CHALLENGE_MAX_EDITS) throw new Error('Edit limit reached for this week');
+        c.type = type; c.target = target;
+        return {arr, extra: {editCount: wcInc()}};
+      }
+      if (arr.length >= WC_MAX) throw new Error('Maximum ' + WC_MAX + ' challenges per week');
+      arr.push({id: wcNewId(), type, target, claimedBy: [], done: false});
+      return {arr};
+    });
+    wcEditing = null; playSFX('success'); toast(editId ? '✅ Challenge updated' : '⚔️ Challenge added for the whole guild!');
+    setTimeout(wcRenderModal, 400);
+  } catch (e) { playSFX('error'); toast('❌ ' + e.message); }
+}
+async function wcDelete(id) {
+  try {
+    await wcTx(arr => {
+      const c = arr.find(x => x.id === id);
+      if (!c) return {skip: true};
+      if (c.done) throw new Error('Completed challenges are locked');
+      return {arr: arr.filter(x => x.id !== id)};
+    });
+    if (wcEditing === id) wcEditing = null;
+    toast('🗑 Challenge deleted'); setTimeout(wcRenderModal, 400);
+  } catch (e) { toast('❌ ' + e.message); }
+}
+async function wcRandom() {
+  const replaceable = wcList().filter(c => !c.done).length;
+  if (replaceable && !confirm(`Replace your ${replaceable} current challenge${replaceable > 1 ? 's' : ''} with random ones? This uses 1 edit.`)) return;
+  try {
+    await wcTx((arr, d) => {
+      const kept = arr.filter(c => c.done), slots = WC_MAX - kept.length;
+      if (slots <= 0) throw new Error('All ' + WC_MAX + ' slots are already used by completed challenges');
+      const replaced = arr.length - kept.length;
+      if (replaced > 0 && (d.editCount || 0) >= WEEKLY_CHALLENGE_MAX_EDITS) throw new Error('Edit limit reached for this week');
+      const pool = Object.keys(WC_TYPES).filter(t => !kept.some(c => c.type === t)).sort(() => Math.random() - 0.5).slice(0, slots);
+      const fresh = pool.map(t => { const [lo, hi] = WC_TYPES[t].rand; return {id: wcNewId(), type: t, target: lo + Math.floor(Math.random() * (hi - lo + 1)), claimedBy: [], done: false}; });
+      return {arr: [...kept, ...fresh], extra: replaced > 0 ? {editCount: wcInc()} : {}};
+    });
+    wcEditing = null; playSFX('success'); toast('🎲 Random challenges set — edit or delete any you don\'t like');
+    setTimeout(wcRenderModal, 400);
+  } catch (e) { playSFX('error'); toast('❌ ' + e.message); }
+}
+
+/* ---------- claim (+20 pts per completed challenge, per person) ---------- */
+async function wcClaim(id) {
+  const uid = currentUser.uid;
+  try {
+    await wcTx(arr => {
+      const c = arr.find(x => x.id === id);
+      if (!c || !c.done) throw new Error('Challenge is not completed yet');
+      if (c.claimedBy.includes(uid)) throw new Error('Already claimed');
+      c.claimedBy.push(uid);
+      return {arr};
+    });
+    await db.collection('users').doc(uid).update({xp: firebase.firestore.FieldValue.increment(WEEKLY_CHALLENGE_BONUS)});
+    fireConfetti(); playSFX('success'); toast(`🎉 Challenge bonus claimed! +${WEEKLY_CHALLENGE_BONUS} pts`);
+  } catch (e) { playSFX('error'); toast('❌ ' + e.message); }
+}
+
+/* ---------- profile "Weekly Challenge pts" breakdown ---------- */
+async function computeMyWeeklyChallengePoints(uid) {
+  try {
+    const snap = await db.collection('weeklyChallenges').get(); let sum = 0;
+    snap.docs.forEach(d => {
+      const x = d.data();
+      if (Array.isArray(x.challenges)) x.challenges.forEach(c => { if ((c.claimedBy || []).includes(uid)) sum += c.bonus || WEEKLY_CHALLENGE_BONUS; });
+      else if ((x.claimedBy || []).includes(uid)) sum += x.bonusPoints || WEEKLY_CHALLENGE_BONUS;
+    });
+    return sum;
+  } catch (e) { console.error('computeMyWeeklyChallengePoints failed:', e); return 0; }
+}
+
+/* ---------- listeners + triggers ---------- */
+function wcStartListeners() {
+  wcStats = {}; wcStatsReady = false; wcLogsReady = false; wcLastPub = ''; wcMarking.clear(); wcReadyAt = Date.now() + 6000;
+  const u = db.collection('weeklyStats').where('weekId', '==', getCurrentWeekId()).onSnapshot(s => {
+    wcStats = {}; s.docs.forEach(d => { wcStats[d.data().uid] = d.data(); });
+    wcStatsReady = true; refreshWeeklyChallenge(); wcPublishSoon();
+  }, e => console.error('weeklyStats:', e));
+  const t = setTimeout(refreshWeeklyChallenge, 6500);
+  return [u, () => { clearTimeout(wcPubTimer); clearTimeout(t); }];
+}
+const wcOrigPtStart = ptStartListeners;
+ptStartListeners = function () { return [...wcOrigPtStart(), ...wcStartListeners()]; };
+const wcOrigLoadTimerStats = loadTimerStats;
+loadTimerStats = async function () { const r = await wcOrigLoadTimerStats.apply(this, arguments); wcLogsReady = true; wcPublishSoon(); refreshWeeklyChallenge(); return r; };
+const wcOrigRefreshCourses = refreshCoursesList;
+refreshCoursesList = function () { const r = wcOrigRefreshCourses.apply(this, arguments); if (currentUser) { wcPublishSoon(); refreshWeeklyChallenge(); } return r; };
+const wcOrigPtRender = ptRender;
+ptRender = function () { const r = wcOrigPtRender.apply(this, arguments); if (currentUser) { wcPublishSoon(); refreshWeeklyChallenge(); } return r; };
+</script>
 </body>
 </html>
