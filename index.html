@@ -4558,6 +4558,7 @@ listeners = [u1, u2, u3, u4, u5, u6, u7, ...ptStartListeners()];
     notes: a.notes || '',
     done: !!a.done,
     completedBy: Array.isArray(a.completedBy) ? a.completedBy.filter(u => typeof u === 'string') : [],
+        doneAt: (a.doneAt && typeof a.doneAt === 'object') ? a.doneAt : {},
     uid: currentUser.uid
   }));
 
@@ -5875,6 +5876,8 @@ function toggleAssignment(id) {
   const doneByMe = a.completedBy.includes(uid);
   if(doneByMe) a.completedBy = a.completedBy.filter(u => u !== uid);
   else a.completedBy.push(uid);
+    a.doneAt = {...(a.doneAt || {})};
+  if(doneByMe) delete a.doneAt[uid]; else a.doneAt[uid] = Date.now();
   saveCourseDB(); 
   refreshCourseDetail(); 
   refreshCoursesList();
@@ -12553,7 +12556,7 @@ const WC_TYPES = {
   trees:      {icon: '🌲', label: 'Trees planted',                 unit: '',  rand: [5, 20]},
   apples:     {icon: '🍎', label: 'Apples collected',              unit: '',  rand: [3, 15]},
   focusHours: {icon: '🔥', label: 'Focus hours (Timer)',           unit: 'h', rand: [6, 25]},
-  courses:    {icon: '📚', label: 'Courses & playlists completed', unit: '',  rand: [1, 3]}
+ courses:    {icon: '📚', label: 'Course tasks & playlist lectures done', unit: '',  rand: [5, 25]}
 };
 let wcStats = {}, wcStatsReady = false, wcLogsReady = false, wcLastPub = '', wcPubTimer = null, wcReadyAt = 0, wcEditing = null;
 const wcMarking = new Set();
@@ -12587,8 +12590,11 @@ function wcMyStats() {
     if (l.completed !== false) { trees += Number(l.trees) || 0; apples += Number(l.apples) || 0; }
     trees -= Number(l.penalty) || 0; secs += Number(l.seconds) || 0;
   });
-  const courses = DB.courses.filter(c => { const all = DB.assignments.filter(a => a.courseId === c.id); return all.length && all.every(a => isAssignmentDoneByMe(a)); }).length;
-  return {trees: Math.max(0, Math.round(trees)), apples: Math.round(apples), focusSecs: Math.round(secs), courses, playlists: ptList.filter(ptIsDone).length};
+   const t0 = new Date(start + 'T00:00:00').getTime(), t1 = new Date(end + 'T23:59:59.999').getTime();
+  let lectures = 0;
+  ptList.forEach(p => { const m = ptDone[p.id] || {}; p.videos.forEach(v => { const ts = m[v.id]; if (ts > 1e11 && ts >= t0 && ts <= t1) lectures++; }); });
+  const assignWeek = DB.assignments.filter(a => { const ts = (a.doneAt || {})[currentUser.uid]; return isAssignmentDoneByMe(a) && ts >= t0 && ts <= t1; }).length;
+  return {trees: Math.max(0, Math.round(trees)), apples: Math.round(apples), focusSecs: Math.round(secs), lectures, assignWeek};
 }
 function wcValues(type) {
   const per = {}, me = currentUser.uid;
@@ -12597,11 +12603,11 @@ function wcValues(type) {
     if (type === 'taskHours') v = wcTasksWeek(uid).h;
     else if (type === 'taskCount') v = wcTasksWeek(uid).n;
     else {
-      const pub = wcStats[uid] || {}, s = uid === me ? {...wcMyStats(), baseCourses: pub.baseCourses, basePlaylists: pub.basePlaylists} : pub;
+      const pub = wcStats[uid] || {}, s = uid === me ? wcMyStats() : pub;
       if (type === 'trees') v = s.trees || 0;
       else if (type === 'apples') v = s.apples || 0;
       else if (type === 'focusHours') v = (s.focusSecs || 0) / 3600;
-      else if (type === 'courses') v = Math.max(0, (s.courses || 0) - (s.baseCourses ?? s.courses ?? 0)) + Math.max(0, (s.playlists || 0) - (s.basePlaylists ?? s.playlists ?? 0));
+else if (type === 'courses') v = (s.lectures || 0) + (s.assignWeek || 0);
     }
     per[uid] = Math.round(v * 10) / 10;
   });
@@ -12620,8 +12626,7 @@ async function wcPublish() {
   if (!currentUser || !wcStatsReady || Date.now() < wcReadyAt) return;
   await wcEnsureLogs();
   const s = wcMyStats(), mine = wcStats[currentUser.uid] || {}, weekId = getCurrentWeekId();
-  const data = {weekId, uid: currentUser.uid, trees: s.trees, apples: s.apples, focusSecs: s.focusSecs, courses: s.courses, playlists: s.playlists,
-    baseCourses: mine.baseCourses ?? s.courses, basePlaylists: mine.basePlaylists ?? s.playlists};
+  const data = {weekId, uid: currentUser.uid, trees: s.trees, apples: s.apples, focusSecs: s.focusSecs, lectures: s.lectures, assignWeek: s.assignWeek};
   if (Object.keys(data).every(k => mine[k] === data[k])) return;
   const sig = JSON.stringify(data); if (sig === wcLastPub) return; wcLastPub = sig;
   await db.collection('weeklyStats').doc(weekId + '_' + currentUser.uid).set({...data, updatedAt: firebase.firestore.FieldValue.serverTimestamp()}, {merge: true});
