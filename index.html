@@ -12315,7 +12315,7 @@ const ptBar = n => `<div class="dq-progress-bar"><div class="dq-progress-fill" s
 function ptStartListeners() {
   ptList = []; ptDone = {};
   const a = db.collection('ptPlaylists').onSnapshot(s => { ptList = s.docs.map(d => ({id: d.id, ...d.data()})); ptRender(); }, e => console.error('ptPlaylists:', e));
-  const b = db.collection('ptProgress').doc(currentUser.uid).onSnapshot(s => { ptDone = s.exists ? (s.data().done || {}) : {}; ptRender(); }, e => console.error('ptProgress:', e));
+  const b = db.collection('ptProgress').doc(currentUser.uid).onSnapshot(s => { ptDone = s.exists ? (s.data().done || {}) : {}; ptWatch = s.exists ? (s.data().watch || {}) : {}; ptRender(); }, e => console.error('ptProgress:', e));
     const c = db.collection('ptConfig').doc('youtube').onSnapshot(s => { ptCloudKey = s.exists ? (s.data().key || '') : ''; }, e => console.error('ptConfig:', e));
   return [a, b, c];
 }
@@ -12393,14 +12393,14 @@ function ptDetail(p) {
   const url = v => `https://www.youtube.com/watch?v=${v.id}&list=${p.id}`, mine = p.addedBy === currentUser.uid, n = ptPct(p);
   let h = `<div class="course-detail-header"><div class="back-btn" onclick="ptBack()">⬅️</div><div style="flex:1;min-width:0"><div style="font-family:'Cinzel',serif;font-size:1.05rem;color:var(--accent-gold)">${ptEsc(p.title)}</div><div class="pt-mut">${ptEsc(p.exam)} › ${ptEsc(p.subject)} · by ${ptEsc(p.addedByName || 'Someone')}</div></div>${mine ? `<button class="btn-add" style="padding:6px 10px" onclick="ptOpenForm('${p.id}')">✏️</button><button class="btn-add" style="padding:6px 10px;background:var(--accent-red)" onclick="ptDelete('${p.id}')">🗑</button>` : ''}</div>
   <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span class="pt-mut">${ptCnt(p)}/${p.videos.length} lectures done</span><span class="pt-mut" style="font-weight:700">${n}%</span></div>${ptBar(n)}
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">${pend[0] ? `<a class="btn-add" style="text-decoration:none;display:inline-block" href="${url(pend[0])}" target="_blank" rel="noopener">▶ Continue: lecture ${pend[0].n}</a>` : ''}<button class="cbtn-secondary" style="padding:8px 14px" onclick="ptSync('${p.id}',this)">↻ Refresh playlist</button></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">${pend[0] ? `<a class="btn-add" style="text-decoration:none;display:inline-block" href="${url(pend[0])}" target="_blank" rel="noopener" onclick="ptPlay('${p.id}','${pend[0].id}');return false">▶ ${(ptWatch[p.id] || {})[pend[0].id] ? 'Resume' : 'Continue'}: lecture ${pend[0].n}</a>` : ''}<button class="cbtn-secondary" style="padding:8px 14px" onclick="ptSync('${p.id}',this)">↻ Refresh playlist</button></div>
   <div class="pt-bar"><div class="pt-tabs" style="margin:0"><div class="pt-tab${ptUI.lt === 'pending' ? ' active' : ''}" onclick="ptUI.lt='pending';ptRender()">Pending<b>${pend.length}</b></div><div class="pt-tab${ptUI.lt === 'completed' ? ' active' : ''}" onclick="ptUI.lt='completed';ptRender()">Completed<b>${comp.length}</b></div></div>
   ${ptUI.lt === 'pending' ? `<select class="cform-select" onchange="ptUI.ls=this.value;ptRender()" aria-label="Sort lectures"><option value="order"${ptUI.ls === 'order' ? ' selected' : ''}>Lecture order</option><option value="date"${ptUI.ls === 'date' ? ' selected' : ''}>Upload date</option></select>` : ''}</div>`;
   if (!vs.length) h += `<div class="empty-state"><div class="empty-icon">${ptUI.lt === 'pending' ? '🎉' : '▶️'}</div><div class="empty-text">${ptUI.lt === 'pending' ? 'All lectures completed!' : 'Tick the circle when you finish a lecture'}</div></div>`;
   vs.forEach(v => {
     const d = m[v.id];
-    h += `<div class="pt-lec${d ? ' done' : ''}"><a class="pt-th" href="${url(v)}" target="_blank" rel="noopener" aria-label="Open on YouTube"><img loading="lazy" src="${ptThumb(v.id)}" alt="">${v.dur ? `<span>${v.dur}</span>` : ''}</a>
-    <div><a href="${url(v)}" target="_blank" rel="noopener"><div class="pt-lt">${v.n}. ${ptEsc(v.t)}</div></a><div class="pt-mut">Uploaded ${ptDate(v.d)}${d > 1e11 ? ' · Done ' + ptDate(d) : ''}</div></div>
+    h += `<div class="pt-lec${d ? ' done' : ''}"><a class="pt-th" href="${url(v)}" target="_blank" rel="noopener" aria-label="Play lecture" onclick="ptPlay('${p.id}','${v.id}');return false"><img loading="lazy" src="${ptThumb(v.id)}" alt="">${v.dur ? `<span>${v.dur}</span>` : ''}</a>
+    <div><a href="${url(v)}" target="_blank" rel="noopener" onclick="ptPlay('${p.id}','${v.id}');return false"><div class="pt-lt">${v.n}. ${ptEsc(v.t)}</div></a><div class="pt-mut">Uploaded ${ptDate(v.d)}${d > 1e11 ? ' · Done ' + ptDate(d) : ''}${!d && ptWatchPct(p.id, v.id) ? ' · ▶ ' + ptWatchPct(p.id, v.id) + '% watched' : ''}</div></div>
     <button class="pt-ck${d ? ' on' : ''}" onclick="ptToggle('${p.id}','${v.id}')" aria-pressed="${!!d}" aria-label="${d ? 'Mark as pending' : 'Mark as complete'}">✓</button></div>`;
   });
   return h;
@@ -12784,6 +12784,156 @@ const wcOrigRefreshCourses = refreshCoursesList;
 refreshCoursesList = function () { const r = wcOrigRefreshCourses.apply(this, arguments); if (currentUser) { wcPublishSoon(); refreshWeeklyChallenge(); } return r; };
 const wcOrigPtRender = ptRender;
 ptRender = function () { const r = wcOrigPtRender.apply(this, arguments); if (currentUser) { wcPublishSoon(); refreshWeeklyChallenge(); } return r; };
+</script>
+<script>
+/* ═══════ IN-APP LECTURE PLAYER with auto-detect (Patha → Playlists) ═══════
+   A lecture is marked COMPLETE automatically only after you have really watched PT_DONE_AT (90%) of it.
+   Skipping ahead does not count. Partial progress is saved, so it stays "pending" and you can Resume. */
+const PT_DONE_AT = 0.9;
+let ptWatch = {};   // my partial watch data: ptWatch[playlistId][videoId] = {s: watched seconds, t: last position, d: duration}
+let ptCur = null, ptPlayer = null, ptTick = null, ptLastPos = 0, ptLastSave = 0, ptYT = null;
+const ptWatchPct = (pid, vid) => { const w = (ptWatch[pid] || {})[vid]; return w && w.d ? Math.min(100, Math.round(w.s * 100 / w.d)) : 0; };
+
+function ptLoadYT() {
+  if (ptYT) return ptYT;
+  ptYT = new Promise(res => {
+    if (window.YT && YT.Player) return res();
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); res(); };
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api';
+    s.onerror = () => { ptYT = null; res(); };
+    document.head.appendChild(s);
+  });
+  return ptYT;
+}
+
+function ptBuildPlayerUI() {
+  if (ptEl('pt-pl')) return;
+  const st = document.createElement('style');
+  st.textContent = `#pt-pl{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.95);overflow:auto;display:none;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+  .ptp-in{width:100%;max-width:900px;margin:0 auto;padding:12px 14px 28px}
+  .ptp-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .ptp-title{flex:1;font-size:.92rem;font-weight:700;color:#fff;line-height:1.3}
+  .ptp-x{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;font-size:1.1rem;cursor:pointer}
+  .ptp-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+  .ptp-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .ptp-stat{margin:14px 0 6px;font-size:.84rem;color:#e4e4ec;font-weight:600}
+  .ptp-bar{height:8px;border-radius:4px;background:rgba(255,255,255,.15);position:relative;overflow:hidden}
+  .ptp-bar i{display:block;height:100%;width:0;background:var(--accent-purple,#7c5cbf);transition:width .4s}
+  .ptp-bar b{position:absolute;top:0;bottom:0;width:2px;background:#e5c07b}
+  .ptp-note{font-size:.74rem;color:#a0a0b2;margin-top:9px;line-height:1.55}
+  .ptp-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .ptp-act a,.ptp-act button{padding:10px 16px;border-radius:10px;font-size:.84rem;font-weight:700;cursor:pointer;text-decoration:none;border:1px solid rgba(255,255,255,.25);background:none;color:#fff}
+  .ptp-act .ptp-pri{background:var(--accent-purple,#7c5cbf);border-color:transparent}`;
+  document.head.appendChild(st);
+  const d = document.createElement('div'); d.id = 'pt-pl'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Lecture player');
+  d.innerHTML = `<div class="ptp-in"><div class="ptp-top"><div class="ptp-title" id="ptp-title"></div><button class="ptp-x" onclick="ptClosePlayer()" aria-label="Close player">✕</button></div>
+  <div class="ptp-box" id="ptp-box"></div><div class="ptp-stat" id="ptp-stat"></div>
+  <div class="ptp-bar"><i id="ptp-fill"></i><b style="left:${PT_DONE_AT * 100}%"></b></div>
+  <div class="ptp-note" id="ptp-note"></div>
+  <div class="ptp-act"><button class="ptp-pri" id="ptp-next" onclick="ptPlayNext()" style="display:none">Next lecture ▶</button><a id="ptp-link" target="_blank" rel="noopener">Open on YouTube</a></div></div>`;
+  document.body.appendChild(d);
+  window.addEventListener('popstate', () => { if (ptCur) ptDoClose(); });
+}
+
+function ptNextOf(p, vid) {
+  const list = [...p.videos].sort((a, b) => a.n - b.n), m = ptMine(p), i = list.findIndex(x => x.id === vid);
+  return list.slice(i + 1).find(x => !m[x.id]) || list.find(x => !m[x.id] && x.id !== vid) || null;
+}
+function ptUpdatePlayerUI() {
+  if (!ptCur) return;
+  const pct = ptCur.dur ? Math.min(100, Math.round(ptCur.sec * 100 / ptCur.dur)) : 0, p = ptList.find(x => x.id === ptCur.pid);
+  ptEl('ptp-fill').style.width = pct + '%';
+  ptEl('ptp-stat').textContent = ptCur.done ? '✅ Completed — counted in your progress' : `Watched ${pct}% · auto-completes at ${Math.round(PT_DONE_AT * 100)}%`;
+  ptEl('ptp-next').style.display = p && ptNextOf(p, ptCur.vid) ? 'inline-block' : 'none';
+}
+
+async function ptPlay(pid, vid) {
+  const p = ptList.find(x => x.id === pid), v = p && p.videos.find(x => x.id === vid); if (!v) return;
+  if (ptCur) ptSaveWatch();
+  ptBuildPlayerUI();
+  const w = (ptWatch[pid] || {})[vid] || {}, wasOpen = ptEl('pt-pl').style.display === 'block';
+  ptCur = {pid, vid, sec: w.s || 0, pos: w.t || 0, dur: w.d || ptSec(v.dur), done: !!(ptDone[pid] || {})[vid]};
+  ptLastPos = ptCur.pos; ptLastSave = Date.now();
+  ptEl('pt-pl').style.display = 'block'; document.body.style.overflow = 'hidden';
+  if (!wasOpen) history.pushState({ptp: 1}, '');
+  ptEl('ptp-title').textContent = v.n + '. ' + v.t;
+  ptEl('ptp-link').href = `https://www.youtube.com/watch?v=${vid}&list=${pid}`;
+  ptEl('ptp-note').textContent = 'Only the time you really watch counts. Skipping ahead does not count. Progress is saved, so you can resume later.';
+  ptEl('ptp-box').innerHTML = '<div id="ptp-yt"></div>';
+  ptUpdatePlayerUI();
+  if (ptPlayer) { try { ptPlayer.destroy(); } catch (e) {} ptPlayer = null; }
+  clearInterval(ptTick);
+  await ptLoadYT();
+  if (!ptCur || ptCur.vid !== vid) return;
+  if (!(window.YT && YT.Player)) { ptEl('ptp-note').textContent = 'Could not load the YouTube player (offline?). Use "Open on YouTube" and mark the lecture complete yourself.'; return; }
+  const start = ptCur.pos > 3 && ptCur.dur && ptCur.pos < ptCur.dur - 8 ? Math.floor(ptCur.pos) : 0;
+  ptPlayer = new YT.Player('ptp-yt', {
+    videoId: vid, width: '100%', height: '100%',
+    playerVars: {autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1, start},
+    events: {onReady: ptOnReady, onStateChange: ptOnState, onError: ptOnErr}
+  });
+}
+function ptOnReady() {
+  if (!ptCur || !ptPlayer) return;
+  const d = ptPlayer.getDuration(); if (d > 0) ptCur.dur = d;
+  ptLastPos = ptPlayer.getCurrentTime() || 0;
+  clearInterval(ptTick); ptTick = setInterval(ptTickFn, 1000); ptUpdatePlayerUI();
+}
+function ptOnState(e) {
+  if (!ptCur) return;
+  if (e.data === 2) ptSaveWatch();                       // paused
+  if (e.data === 0) {                                    // ended
+    ptSaveWatch();
+    if (!ptCur.done && ptCur.sec < PT_DONE_AT * ptCur.dur) ptEl('ptp-note').textContent = 'You reached the end, but only ' + Math.round(ptCur.sec * 100 / ptCur.dur) + '% was actually watched, so it stays pending. Go back and watch the skipped parts to complete it.';
+  }
+}
+function ptOnErr(e) {
+  const blocked = e.data === 101 || e.data === 150;
+  ptEl('ptp-note').textContent = blocked ? 'The video owner has disabled embedding, so this one cannot be tracked. Use "Open on YouTube", then tap the ✓ circle yourself when finished.' : 'The player could not play this video. Try "Open on YouTube".';
+}
+function ptTickFn() {
+  if (!ptPlayer || !ptCur || !ptPlayer.getPlayerState) return;
+  const st = ptPlayer.getPlayerState(), now = ptPlayer.getCurrentTime() || 0, rate = ptPlayer.getPlaybackRate() || 1, dur = ptPlayer.getDuration();
+  if (dur > 0) ptCur.dur = dur;
+  if (st === 1) { const dt = now - ptLastPos; if (dt > 0 && dt <= 2.5 * rate) ptCur.sec = Math.min(ptCur.dur || Infinity, ptCur.sec + dt); }
+  ptLastPos = now; ptCur.pos = now;
+  ptUpdatePlayerUI();
+  if (!ptCur.done && ptCur.dur > 20 && ptCur.sec >= PT_DONE_AT * ptCur.dur) ptAutoDone();
+  else if (st === 1 && Date.now() - ptLastSave > 20000) ptSaveWatch();
+}
+async function ptAutoDone() {
+  const {pid, vid} = ptCur; ptCur.done = true; ptSaveWatch();
+  ptDone[pid] = ptDone[pid] || {};
+  if (!ptDone[pid][vid]) {
+    const t = Date.now(); ptDone[pid][vid] = t;
+    try { await db.collection('ptProgress').doc(currentUser.uid).set({done: {[pid]: {[vid]: t}}}, {merge: true}); } catch (e) { toast('❌ ' + e.message); }
+  }
+  toast('✅ Lecture completed!'); try { playSFX('success'); } catch (e) {}
+  ptUpdatePlayerUI(); ptRender();
+}
+function ptSaveWatch() {
+  if (!ptCur || !ptCur.dur || ptCur.sec <= 0) return;
+  const {pid, vid} = ptCur, rec = {s: Math.round(ptCur.sec), t: Math.round(ptCur.pos), d: Math.round(ptCur.dur)};
+  ptWatch[pid] = ptWatch[pid] || {}; ptWatch[pid][vid] = rec; ptLastSave = Date.now();
+  db.collection('ptProgress').doc(currentUser.uid).set({watch: {[pid]: {[vid]: rec}}}, {merge: true}).catch(e => console.error('ptSaveWatch:', e));
+}
+function ptPlayNext() { const p = ptList.find(x => x.id === ptCur?.pid), n = p && ptNextOf(p, ptCur.vid); if (n) ptPlay(p.id, n.id); }
+function ptClosePlayer() { if (history.state && history.state.ptp) history.back(); else ptDoClose(); }
+function ptDoClose() {
+  ptSaveWatch(); clearInterval(ptTick); ptTick = null;
+  if (ptPlayer) { try { ptPlayer.destroy(); } catch (e) {} ptPlayer = null; }
+  ptCur = null; const o = ptEl('pt-pl'); if (o) o.style.display = 'none'; document.body.style.overflow = '';
+  ptRender();
+}
+
+/* manual ✓ on a lecture you only partly watched in the app -> ask first */
+const ptOrigToggle = ptToggle;
+ptToggle = function (pid, vid) {
+  const done = (ptDone[pid] || {})[vid], pct = ptWatchPct(pid, vid);
+  if (!done && pct > 0 && pct < PT_DONE_AT * 100 && !confirm(`You watched only ${pct}% of this lecture in the app. Mark it complete anyway?`)) return;
+  return ptOrigToggle(pid, vid);
+};
 </script>
 </body>
 </html>
