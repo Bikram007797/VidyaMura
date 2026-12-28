@@ -492,6 +492,7 @@ body {
   transition: color 0.2s; padding: 8px 4px;
   border: none; background: none; min-width: 0;
 }
+body:not(:has(#app-screen.active)) .bottom-nav { display: none; }
 .nav-item.active { color: var(--accent-gold); }
 .nav-icon { font-size: 1.35rem; line-height: 1; }
 .nav-label { font-size: 0.7rem; letter-spacing: 0.4px; font-weight: 500; white-space: nowrap; }
@@ -3299,12 +3300,14 @@ background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-deep) 100%);
 </button>
 
   </div>
-<div class="fab-center" id="fab-center" onclick="toggleFab()">
-    <div class="nav-red-dot" id="main-fab-red-dot" style="top: 2px; right: 8px;"></div>
-    ⛩️
-  </div>
-  <nav class="bottom-nav" style="justify-content:center">
-    <div style="width:54px"></div>
+<nav class="bottom-nav">
+    <button class="nav-item active" data-nav="home" onclick="fabGo('home')"><span class="nav-icon">🏡</span><span class="nav-label">Mura</span></button>
+    <button class="nav-item" data-nav="tasks" onclick="fabGo('tasks')"><span class="nav-icon">✅</span><span class="nav-label">Dojo</span></button>
+    <button class="nav-item" data-nav="timer" onclick="fabGo('timer')"><span class="nav-icon">⏳</span><span class="nav-label">Zendo</span></button>
+    <button class="nav-item" data-nav="courses" onclick="fabGo('courses')"><span class="nav-icon">📚</span><span class="nav-label">Patha</span></button>
+    <button class="nav-item" id="fab-center" data-nav="more" onclick="toggleFab()" style="position:relative">
+      <div class="nav-red-dot" id="main-fab-red-dot" style="top:2px;right:18px"></div>
+      <span class="nav-icon">⛩️</span><span class="nav-label">More</span></button>
   </nav>
 </div>
 
@@ -8932,8 +8935,8 @@ let toastTimer;
 function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2500); }
 
 let fabOpen = false; let currentTab = 'home';
-function toggleFab() { fabOpen = !fabOpen; document.getElementById('fab-menu').classList.toggle('open', fabOpen); document.getElementById('fab-overlay').classList.toggle('open', fabOpen); document.getElementById('fab-center').classList.toggle('open', fabOpen); document.getElementById('fab-center').textContent = fabOpen ? '🍃' : '⛩️'; }
-function closeFab() { fabOpen = false; document.getElementById('fab-menu').classList.remove('open'); document.getElementById('fab-overlay').classList.remove('open'); document.getElementById('fab-center').classList.remove('open'); document.getElementById('fab-center').textContent = '⛩️'; }
+function toggleFab() { fabOpen = !fabOpen; document.getElementById('fab-menu').classList.toggle('open', fabOpen); document.getElementById('fab-overlay').classList.toggle('open', fabOpen); document.getElementById('fab-center').classList.toggle('open', fabOpen); document.querySelector('#fab-center .nav-icon').textContent = fabOpen ? '🍃' : '⛩️'; }
+function closeFab() { fabOpen = false; document.getElementById('fab-menu').classList.remove('open'); document.getElementById('fab-overlay').classList.remove('open'); document.getElementById('fab-center').classList.remove('open'); document.querySelector('#fab-center .nav-icon').textContent = '⛩️'; }
 function fabGo(tab) { switchTab(tab); closeFab(); document.querySelectorAll('.fab-menu-item').forEach(el => el.classList.remove('active')); const el = document.getElementById('fmi-' + tab); if(el) el.classList.add('active'); }
 // ═══════════════════════════════════════════
 // SIDE DRAWER SYSTEM
@@ -12940,6 +12943,60 @@ ptToggle = function (pid, vid) {
   if (!done && pct > 0 && pct < PT_DONE_AT * 100 && !confirm(`You watched only ${pct}% of this lecture in the app. Mark it complete anyway?`)) return;
   return ptOrigToggle(pid, vid);
 };
+</script>
+<script>
+// ── Bottom tab highlight + Android back button ──
+(function () {
+  const $ = id => document.getElementById(id);
+  const has = (id, c) => !!$(id) && $(id).classList.contains(c);
+  const shown = id => !!$(id) && $(id).style.display !== 'none' && $(id).style.display !== '';
+
+  const origSwitch = window.switchTab;
+  let tabNow = 'home';
+  window.switchTab = function (tab) {
+    origSwitch(tab);
+    if (!$('tab-' + tab)) return;
+    tabNow = tab;
+    const items = [...document.querySelectorAll('.bottom-nav .nav-item')];
+    const hit = items.some(b => b.dataset.nav === tab) ? tab : 'more';
+    items.forEach(b => b.classList.toggle('active', b.dataset.nav === hit));
+  };
+
+  // Closes the top-most open layer. Returns false when nothing is left.
+  function closeTop() {
+    if (has('congrats-overlay', 'open')) return closeCongratsPopup(), true;
+    if (has('claim-popup', 'open')) return closeClaimPopup(), true;
+    if (has('guild-desc-overlay', 'open')) return closeGuildDesc(), true;
+    if (has('chart-fs-overlay', 'active')) return closeChartFullscreen(), true;
+    if (has('feature-announce-modal', 'open')) return dismissFeatureAnnouncement(), true;
+    if (has('tree-confirm-modal', 'show')) return closeTreeConfirm(), true;
+    const m = [...document.querySelectorAll('.modal-overlay.open, .cmodal-overlay.show')].pop();
+    if (m) return m.classList.remove('open', 'show'), true;
+    if (has('timer-fullscreen', 'open')) return closeTimerFullscreen(), true;
+    if (shown('notif-panel-overlay')) return closeNotificationPanel(), true;
+    if (shown('drawer-page-overlay')) {
+      if (has('note-editor', 'active')) {
+        if (confirm('Save na kore note theke ber hobe?')) closeNoteEditor();
+        return true;
+      }
+      return closeDrawerPage(), true;
+    }
+    if (has('side-drawer', 'open')) return closeDrawer(), true;
+    if (has('fab-menu', 'open')) return closeFab(), true;
+    if (tabNow === 'courses' && shown('course-detail-view')) return closeCourseDetail(), true;
+    if (tabNow !== 'home') return fabGo('home'), true;
+    return false;
+  }
+
+  const guard = () => { if (!history.state) history.pushState({ vm: 1 }, ''); };
+  document.addEventListener('click', guard, true);
+  window.addEventListener('popstate', () => {
+    if (typeof ptCur !== 'undefined' && ptCur) return; // lecture player closes itself
+    if (history.state) return;
+    if (closeTop()) guard();
+    else toast('Abar back chaple app bondho hobe');
+  }, true);
+})();
 </script>
 </body>
 </html>
