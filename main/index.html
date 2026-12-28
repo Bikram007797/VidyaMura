@@ -4209,7 +4209,6 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
-db.enablePersistence({ synchronizeTabs: true }).catch(e => console.warn('Offline data:', e.code));
 const googleProvider = new firebase.auth.GoogleAuthProvider();
 
 // ═══════════════════════════════════════════
@@ -9839,7 +9838,8 @@ function loadBuffer(url) {
   if(!audioBufferCache[url]) {
     audioBufferCache[url] = fetch(url)
       .then(r => r.arrayBuffer())
-      .then(ab => getSchedCtx().decodeAudioData(ab));
+      .then(ab => getSchedCtx().decodeAudioData(ab))
+      .catch(e => { delete audioBufferCache[url]; throw e; });
   }
   return audioBufferCache[url];
 }
@@ -9958,7 +9958,10 @@ function requestAlertNotifyPermission() {
 function showAlertNotification() {
   try {
     if('Notification' in window && Notification.permission === 'granted') {
-      new Notification('⏰ VidyaMura Timer', { body: 'তোমার timer সময় হয়ে গেছে!' });
+      navigator.serviceWorker.ready.then(reg => reg.showNotification('⏰ VidyaMura Timer', {
+        body: 'তোমার timer সময় হয়ে গেছে!', tag: 'vidyamura-timer-alert', renotify: true,
+        vibrate: [300, 150, 300], icon: 'icon-192.png', requireInteraction: true
+      })).catch(e => console.warn('Alert notification:', e));
     }
   } catch(e) {}
 }
@@ -12988,13 +12991,21 @@ ptToggle = function (pid, vid) {
     return false;
   }
 
-  const guard = () => { if (!history.state) history.pushState({ vm: 1 }, ''); };
-  document.addEventListener('click', guard, true);
+  // Add entries only on a real touch: Chrome skips ones added without it
+  const guard = () => {
+    const s = history.state;
+    if (s && s.ptp) return;
+    const n = (s && s.vm) || 0;
+    if (n < 8) history.pushState({ vm: n + 1 }, '');
+  };
+  ['pointerup', 'keydown'].forEach(e => document.addEventListener(e, guard, true));
+  let unwinding = false;
   window.addEventListener('popstate', () => {
+    if (unwinding) { unwinding = false; return; }
     if (typeof ptCur !== 'undefined' && ptCur) return; // lecture player closes itself
-    if (history.state) return;
-    if (closeTop()) guard();
-    else toast('Abar back chaple app bondho hobe');
+    if (closeTop()) return;
+    toast('Abar back chaple app bondho hobe');
+    if (history.state && history.state.vm) { unwinding = true; history.go(-history.state.vm); }
   }, true);
 })();
 </script>
