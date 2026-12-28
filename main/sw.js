@@ -1,7 +1,7 @@
 // VidyaMura Service Worker
 // Purpose: satisfies Chrome/Android's PWA installability requirement
 // (a registered service worker with a fetch handler + a valid manifest).
-const CACHE = 'vidyamura-v2';
+const CACHE = 'vidyamura-v3';
 const SHELL = ['./', './manifest.json', './icon-192.png', './icon-512.png'];
 const CDN = ['cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -23,7 +23,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (req.method !== 'GET' || req.headers.has('range') || req.destination === 'audio' || (url.origin !== self.location.origin && !CDN.includes(url.hostname))) return;
   const fromNet = () => fetch(req).then(res => {
-    if (res.ok || res.type === 'opaque') {
+    if (res.status === 200 || res.type === 'opaque') {
       const copy = res.clone();
       event.waitUntil(caches.open(CACHE).then(c => c.put(req, copy)));
     }
@@ -65,7 +65,7 @@ self.addEventListener('notificationclick', (event) => {
       for (const client of windowClients) {
         if (client.url.includes(self.location.origin) && 'focus' in client) return client.focus();
       }
-      return self.clients.openWindow('/');
+      return self.clients.openWindow('./');
     })
   );
 });
