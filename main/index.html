@@ -2751,6 +2751,25 @@ background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-deep) 100%);
 .wc-input{width:100%;background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);padding:11px 14px;font-size:.9rem;outline:none;font-family:Inter,sans-serif}
 
 </style>
+<style id="glass-ui">
+:root{--glass:rgba(34,44,39,.55);--glass-strong:rgba(28,36,32,.78);--edge:rgba(255,255,255,.11);--shine:inset 0 1px 0 rgba(255,255,255,.08)}
+:root[data-theme="light"]{--glass:rgba(255,255,255,.6);--glass-strong:rgba(255,255,255,.84);--edge:rgba(100,70,10,.16);--shine:inset 0 1px 0 #fff}
+html{background:var(--bg-deep)}
+html body{background:transparent}
+/* Ambient light: moves with transform only, so it stays cheap */
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;width:90vmax;height:90vmax;border-radius:50%}
+body::before{top:-40vmax;left:-35vmax;background:radial-gradient(circle,rgba(136,179,148,.28),transparent 65%);animation:drift 18s ease-in-out infinite alternate}
+body::after{bottom:-45vmax;right:-35vmax;background:radial-gradient(circle,rgba(229,192,123,.20),transparent 65%);animation:drift 24s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(12vmax,9vmax) scale(1.15)}}
+html body :is(.card,.stat-card,.tcard,.task-card,.shop-card,.note-card,.home-task-card,.home-goal-card,.ach-card,.dq-exam-card,.dq-course-card,.guild-item-card,.arena-card,.pt-card,.mtg-card,.notif-card){background:var(--glass);border-color:var(--edge);box-shadow:var(--shine),var(--shadow-card)}
+/* Real blur only on a few floating layers, to avoid lag */
+html body :is(.top-bar,.bottom-nav,.fab-menu,.modal,.cmodal){background:var(--glass-strong);border:1px solid var(--edge);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+html body :is(.modal-overlay,.cmodal-overlay){background:rgba(0,0,0,.5);backdrop-filter:none;align-items:center;padding:16px}
+html body :is(.modal,.cmodal){border-radius:26px;box-shadow:var(--shine),0 24px 60px rgba(0,0,0,.5);max-width:440px;max-height:85vh;animation:pop .28s cubic-bezier(.2,.9,.3,1.25)}
+html body :is(.modal::before,.cmodal-handle,.modal-handle){display:none}
+@keyframes pop{from{transform:scale(.88);opacity:0}}
+@media (prefers-reduced-motion:reduce){body::before,body::after,.modal,.cmodal{animation:none!important}}
+</style>
 </head>
 <body>
 
@@ -3800,7 +3819,7 @@ background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-deep) 100%);
 
   <!-- নামের মানে -->
   <div style="font-size: 0.79rem;color:var(--text-secondary);line-height:1.7;margin-bottom:14px;padding:12px;background:var(--bg-elevated);border-radius:10px;border-left:3px solid var(--accent-purple)">
-    <b style="color:var(--accent-gold)">Vidya</b> (বিদ্যা) means <em>knowledge</em> in Sanskrit,
+    <b style="color:var(--accent-gold)">Vidya</b> means <em>knowledge</em> in Sanskrit,
     and <b style="color:var(--accent-gold)">Mura</b> (村) means <em>village</em> in Japanese.
     Together — <b style="color:var(--accent-gold-dim)">a village built on knowledge</b>.
     A place where every path walked, every task done, and every hour studied brings you closer to mastery.
@@ -4112,16 +4131,16 @@ background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-deep) 100%);
         <li>0–30 min set → 1 🌲</li>
         <li>30–60 min set → 2 🌲</li>
         <li>60–90 min set → 3 🌲</li>
-        <li>90–120 min set → 4 🌲 (এভাবে চলতে থাকবে)</li>
+        <li>90–120 min set → 4 🌲 (and so on)</li>
       </ul>
-      <p style="color:var(--accent-red)">⚠️ Set time শেষ করার আগে থামলে: কোনো reward নেই, উল্টো total থেকে 2 🌲 কমে যাবে।</p>
+      <p style="color:var(--accent-red)">⚠️ If you stop before the set time ends: no reward, and 2 🌲 are deducted from your total.</p>
       <p style="font-weight:700; color:var(--accent-gold); margin:14px 0 4px">🍎 Apple Rule (Extra/Overtime Time)</p>
-      <p>Set time শেষ হওয়ার পর overtime এ থাকলে বোনাস apple পাওয়া যায়:</p>
+      <p>Stay in overtime after the set time to earn bonus apples:</p>
       <ul style="margin:6px 0 0 18px; padding:0">
         <li>0–15 min extra → 0 🍎</li>
         <li>15–30 min extra → 1 🍎</li>
         <li>30–60 min extra → 2 🍎</li>
-        <li>60+ min extra → 3 🍎 (সর্বোচ্চ)</li>
+        <li>60+ min extra → 3 🍎 (maximum)</li>
       </ul>
     </div>
   </div>
@@ -4131,7 +4150,7 @@ background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-deep) 100%);
   <div class="modal">
     <div class="modal-title" id="feature-announce-title">🎉 New Feature</div>
     <div id="feature-announce-body" style="font-size:0.88rem;line-height:1.6;color:var(--text-secondary);margin-bottom:18px"></div>
-    <button class="btn-primary" style="width:100%" onclick="dismissFeatureAnnouncement()">বুঝেছি! Got it 👍</button>
+    <button class="btn-primary" style="width:100%" onclick="dismissFeatureAnnouncement()">Got it 👍</button>
   </div>
 </div>
 
@@ -4396,7 +4415,7 @@ function doRegister() {
 
 function doGoogle() { auth.signInWithPopup(googleProvider).catch(err => toast('Error: ' + err.message)); }
 function confirmSignOut() {
- if(confirm('🌿 VidyaMura ছেড়ে যাবে? Village তোমার জন্য অপেক্ষা করবে।')){
+ if(confirm('🌿 Leave VidyaMura? The Village will be waiting for you.')){
     doLogout();
   }
 }
@@ -5352,13 +5371,13 @@ function addPlannerRow() {
 }
 
 function deletePlannerRow(id) {
-  if(!confirm('এই row টা delete করবে?')) return;
+  if(!confirm('Delete this row?')) return;
   plannerRows = plannerRows.filter(r => r.id !== id);
   renderPlanner();
 }
 
 function clearPlannerCell(id, day) {
-  if(!confirm('এই cell টা clear করবে?')) return;
+  if(!confirm('Clear this cell?')) return;
   const row = plannerRows.find(r => r.id === id);
   if(!row) return;
   row.days[day] = '';
@@ -5527,22 +5546,22 @@ function addTaskNameOption() {
   const val = input.value.trim();
   if(!val) return;
   const names = getTaskNames();
-  if(names.includes(val)) { toast('নামটা আগে থেকেই আছে!'); return; }
+  if(names.includes(val)) { toast('That name already exists!'); return; }
   names.push(val);
   saveTaskNames(names);
   input.value = '';
   renderTaskNameList();
-  toast('✅ "' + val + '" যোগ হয়েছে');
+  toast('✅ "' + val + '" added');
 }
 
 let longPressTimer = null;
 function startLongPress(e, name) {
   longPressTimer = setTimeout(() => {
-    if(confirm('🗑 "' + name + '" নামটা list থেকে delete করবে?')) {
+    if(confirm('🗑 Delete "' + name + '" from the list?')) {
       const names = getTaskNames().filter(n => n !== name);
       saveTaskNames(names);
       renderTaskNameList(document.getElementById('task-name').value);
-      toast('🗑 "' + name + '" মুছে গেছে');
+      toast('🗑 "' + name + '" deleted');
     }
   }, 700);
 }
@@ -5568,7 +5587,7 @@ async function deleteTask(id){if(!confirm('Delete this task?'))return;const task
 async function deleteCurrentTask(){
   const id = document.getElementById('edit-task-id').value;
   if(!id) return;
-  if(!confirm('⚠️ এই task টা delete করবে?')) return;
+  if(!confirm('⚠️ Delete this task?')) return;
   const task = allTasks.find(t => t.id === id);
   await db.collection('tasks').doc(id).delete();
   if(task) sendNotification('task','🗑️',(currentUserData?.name||'Someone')+' deleted a task: '+task.name);
@@ -7510,12 +7529,12 @@ function startTaskLinkedTimer(taskId) {
   if(forestBusy) return;
   if(forestRunning) {
     if(linkedTaskId === taskId) return;
-    return toast('একটা Timer আগে থেকেই চলছে — আগে সেটা থামাও');
+    return toast('A timer is already running. Stop it first.');
   }
   const t = allTasks.find(x => x.id === taskId);
   if(!t) return;
   const hrs = parseFloat(t.hours) || 1;
-  if(!confirm(`▶ "${t.name}"-এর জন্য ${hrs}h-এর Timer শুরু করবে?`)) return;
+  if(!confirm(`▶ Start a ${hrs}h timer for "${t.name}"?`)) return;
   timerSelectedSubject = t.name || 'General';
   forestSetMins = Math.max(1, Math.round(hrs * 60));
   linkedTaskId = taskId;
@@ -7529,7 +7548,7 @@ async function stopTaskLinkedTimer() {
   // session early — only ask separately here for the "already complete,
   // just confirming the tap wasn't accidental" case, to avoid a double-popup.
   const alreadyComplete = forestElapsed >= forestSetSecs;
-  if(alreadyComplete && !confirm('⏹ Timer থামিয়ে এই session save করতে চাও? এই Task-টাও "Done" হয়ে যাবে।')) return;
+  if(alreadyComplete && !confirm('⏹ Stop the timer and save this session? This task will also be marked "Done".')) return;
   await forestStop();
   renderTasks();
 }
@@ -7620,8 +7639,8 @@ async function forestStop() {
   const inSafetyWindow = !completed && Date.now() < forestSafetyCapUntil;
 
   if(!completed && !inSafetyWindow) {
-    const taskNote = linkedTaskId ? '\nএই Task-টা এখনো "Done" হবে না (পুরো সময় শেষ করলেই Done ধরা হবে)।' : '';
-    const proceed = confirm('⚠️ তুমি এখনো তোমার set করা সময় শেষ করনি!\nএখন থামলে কোনো tree/apple পাবে না, উল্টো তোমার total থেকে 2🌲 কমে যাবে।' + taskNote + '\nসত্যিই থামতে চাও?');
+    const taskNote = linkedTaskId ? '\nThis task will not be marked "Done" yet (only finishing the full time does that).' : '';
+    const proceed = confirm('⚠️ You have not finished your set time yet!\nIf you stop now, you get no tree or apple, and 2🌲 are deducted from your total.' + taskNote + '\nDo you really want to stop?');
     if(!proceed) return; // cancelled — keep the timer running
   }
 
@@ -7829,16 +7848,16 @@ async function getTotalFocusHours(forceRefresh) {
 // ═══════════════════════════════════════════════════════════
 const CURRENT_ANNOUNCEMENT_ID = 'patha-playlists';
 const CURRENT_ANNOUNCEMENT = {
-  title: '▶️ নতুন Update: Patha তে "Playlists" Section!',
-  body: `এখন <b>Patha 📚</b> ট্যাবের ওপরে <b>Courses | Playlists</b> দুটো option পাবেন। YouTube এর যেকোনো Playlist এর link paste করলেই সব Lecture thumbnail, upload তারিখ আর duration সহ <b>Lecture-wise সাজানো</b> হয়ে যাবে।<br><br>
-    ✅ Lecture দেখা শেষ হলে ✓ চাপলেই <b>Complete</b> mark হবে<br>
-    📂 Playlist গুলো <b>Exam আর Subject</b> অনুযায়ী Box আকারে দেখাবে, <b>In progress / Completed</b> আলাদা<br>
-    ↕️ Exam name, নতুন-পুরনো আর Progress দিয়ে Sort করা যাবে<br>
-    ▶️ "Continue" চাপলে পরের Lecture টা সরাসরি YouTube এ খুলবে<br>
-    📈 নিজের Progress, Streak আর মোট দেখার সময় দেখার জন্য আলাদা Card আছে<br><br>
-    <b>কেউ Playlist add করলে সবাই সেটা দেখতে পাবে, কিন্তু Progress সবার নিজের — কেউ কারও Progress দেখতে পাবে না।</b> 🔒<br>
-    Playlist add করার সময় প্রথমবার YouTube API key দিতে হবে, একবার দিলেই সবার জন্য save হয়ে যাবে।<br><br>
-    Patha ট্যাবে গিয়ে একটা Playlist add করে দেখুন! 🌿`
+  title: '▶️ New Update: "Playlists" section in Patha!',
+  body: `The top of the <b>Patha 📚</b> tab now has two options: <b>Courses | Playlists</b>. Paste any YouTube playlist link and it is arranged <b>lecture by lecture</b> with thumbnails, upload dates and durations.<br><br>
+    ✅ Tap ✓ after watching a lecture to mark it <b>Complete</b><br>
+    📂 Playlists are boxed by <b>Exam and Subject</b>, with <b>In progress / Completed</b> kept separate<br>
+    ↕️ Sort by exam name, newest or oldest, and progress<br>
+    ▶️ "Continue" opens the next lecture directly on YouTube<br>
+    📈 A separate card shows your progress, streak and total watch time<br><br>
+    <b>Everyone can see a playlist someone adds, but progress is private. No one can see anyone else's progress.</b> 🔒<br>
+    The first time you add a playlist you need a YouTube API key. Enter it once and it is saved for everyone.<br><br>
+    Go to the Patha tab and try adding a playlist! 🌿`
 };
 let featureAnnouncementChecked = false;
 function checkFeatureAnnouncement() {
@@ -9338,14 +9357,14 @@ function selectMood(mood) {
 // Deterministic-per-day prompts, but shuffle-able for fun
 let journalPromptIndex = null;
 const journalPrompts = [
-  "আজকের দিনের সবচেয়ে বড় চ্যালেঞ্জ কী ছিল?",
-  "নতুন কী শিখলেন যা আপনার লক্ষ্যকে এগিয়ে নেবে?",
-  "আগামীকালের জন্য সবচেয়ে গুরুত্বপূর্ণ কাজটি কী?",
-  "আজ কোন বিষয়টি আপনাকে সবচেয়ে বেশি আনন্দ দিয়েছে?",
-  "আজকে যা পড়েছেন তার মধ্যে সবচেয়ে কঠিন টপিকটি কী ছিল?",
-  "নিজেকে ১-১০ স্কেলে আজকের পারফরম্যান্সের জন্য কত দেবেন, আর কেন?",
-  "আজকে কোনো কিছুতে আটকে গিয়েছিলেন? কীভাবে সমাধান করলেন?",
-  "আগামীকাল কোন একটা জিনিস আলাদাভাবে করতে চান?"
+  "What was today's biggest challenge?",
+  "What did you learn today that moves you closer to your goal?",
+  "What is the most important task for tomorrow?",
+  "What made you happiest today?",
+  "What was the hardest topic you studied today?",
+  "How would you rate today's performance from 1 to 10, and why?",
+  "Did you get stuck on anything today? How did you solve it?",
+  "What is one thing you want to do differently tomorrow?"
 ];
 function renderJournalPrompt() {
   if (journalPromptIndex === null) {
@@ -9383,7 +9402,7 @@ function renderJournalStreak(streak) {
   if (streak > 0) {
     banner.style.display = 'flex';
     document.getElementById('journal-streak-text').textContent =
-      streak === 1 ? '1 Day Streak — শুরু হয়ে গেছে!' : `${streak} Day Streak — চালিয়ে যান!`;
+      streak === 1 ? '1 Day Streak — you have started!' : `${streak} Day Streak — keep going!`;
   } else {
     banner.style.display = 'none';
   }
@@ -9959,7 +9978,7 @@ function showAlertNotification() {
   try {
     if('Notification' in window && Notification.permission === 'granted') {
       navigator.serviceWorker.ready.then(reg => reg.showNotification('⏰ VidyaMura Timer', {
-        body: 'তোমার timer সময় হয়ে গেছে!', tag: 'vidyamura-timer-alert', renotify: true,
+        body: 'Your timer is up!', tag: 'vidyamura-timer-alert', renotify: true,
         vibrate: [300, 150, 300], icon: 'icon-192.png', requireInteraction: true
       })).catch(e => console.warn('Alert notification:', e));
     }
@@ -9984,15 +10003,15 @@ async function updateTimerStatusNotification() {
     let title, body;
     if(fsPaused) {
       title = '⏸ Timer Paused';
-      body = `📚 ${timerSelectedSubject || 'General'} — ${elapsedMin} min এ pause করা আছে`;
+      body = `📚 ${timerSelectedSubject || 'General'} — paused at ${elapsedMin} min`;
     } else if(forestElapsed < forestSetSecs) {
       const remainMin = Math.ceil((forestSetSecs - forestElapsed) / 60);
-      title = '⏳ Timer চলছে';
-      body = `📚 ${timerSelectedSubject || 'General'} — ${elapsedMin} min হয়েছে, আর ${remainMin} min বাকি`;
+      title = '⏳ Timer running';
+      body = `📚 ${timerSelectedSubject || 'General'} — ${elapsedMin} min done, ${remainMin} min left`;
     } else {
       const extraMin = Math.floor((forestElapsed - forestSetSecs) / 60);
-      title = '🌲 Overtime চলছে';
-      body = `📚 ${timerSelectedSubject || 'General'} — Set time শেষ! Extra time: ${extraMin} min`;
+      title = '🌲 Overtime running';
+      body = `📚 ${timerSelectedSubject || 'General'} — Set time is over! Extra time: ${extraMin} min`;
     }
     await reg.showNotification(title, {
       body,
@@ -10613,7 +10632,7 @@ function renderMockTestGraphs() {
   mockTestChartInstances = {};
 
   if(!graphs.length) {
-    container.innerHTML = '<div class="mtg-empty">🎯 এখনো কোনো Mock Test graph যোগ করনি — নিচে "+ Add Graph" চেপে শুরু করো</div>';
+    container.innerHTML = '<div class="mtg-empty">🎯 No mock test graphs yet. Tap "+ Add Graph" below to start.</div>';
     return;
   }
 
@@ -10673,7 +10692,7 @@ function renderMockTestGraphs() {
       <table class="mtg-table">
 <thead><tr><th>Mock Test</th><th>Score</th><th>Accuracy</th><th>C/W</th><th></th></tr></thead>
         <tbody>${rowsHtml}</tbody>
-      </table>` : '<div class="mtg-empty">এখনো কোনো mock test data নেই — নিচে যোগ করো</div>'}
+      </table>` : '<div class="mtg-empty">No mock test data yet. Add some below.</div>'}
 
       <div id="mtg-form-${g.id}" style="margin-top:14px">
         <div class="mtg-form-row">
@@ -10745,19 +10764,19 @@ async function saveMockTestGraphs(graphs) {
 }
 
 async function addMockTestGraph() {
-  const examName = prompt('Exam-এর নাম লেখো (e.g. WBCS Prelims):');
+  const examName = prompt('Enter the exam name (e.g. WBCS Prelims):');
   if(!examName || !examName.trim()) return;
   const graphs = [...(currentUserData.mockTestGraphs || [])];
   graphs.push({ id: genMtgId('mtg'), examName: examName.trim(), entries: [] });
   await saveMockTestGraphs(graphs);
-  toast('📝 নতুন graph যোগ হলো!');
+  toast('📝 New graph added!');
 }
 
 async function deleteMockTestGraph(graphId) {
-  if(!confirm('এই পুরো graph আর তার সব data মুছে ফেলবে — নিশ্চিত?')) return;
+  if(!confirm('Delete this whole graph and all its data? Are you sure?')) return;
   const graphs = (currentUserData.mockTestGraphs || []).filter(g => g.id !== graphId);
   await saveMockTestGraphs(graphs);
-  toast('Graph মুছে ফেলা হলো');
+  toast('Graph deleted');
 }
 
 async function saveMockTestEntryForm(graphId) {
@@ -10773,10 +10792,10 @@ async function saveMockTestEntryForm(graphId) {
   const cwParts = cwEl.value.trim().split('/');
   const correct = parseInt(cwParts[0]);
   const wrong = parseInt(cwParts[1]);
-  if(!mockName) return toast('Mock Test-এর নাম দাও');
-  if(isNaN(obtained) || isNaN(total) || total <= 0) return toast('সঠিক Obtained/Total সংখ্যা দাও');
-  if(isNaN(accuracy) || accuracy < 0 || accuracy > 100) return toast('Accuracy 0-100-এর মধ্যে দাও');
-  if(cwParts.length !== 2 || isNaN(correct) || isNaN(wrong)) return toast('Correct/Wrong সঠিক ফরম্যাটে দাও (যেমন: 45/5)');
+  if(!mockName) return toast('Enter the mock test name');
+  if(isNaN(obtained) || isNaN(total) || total <= 0) return toast('Enter valid Obtained/Total numbers');
+  if(isNaN(accuracy) || accuracy < 0 || accuracy > 100) return toast('Accuracy must be between 0 and 100');
+  if(cwParts.length !== 2 || isNaN(correct) || isNaN(wrong)) return toast('Enter Correct/Wrong in the right format (e.g. 45/5)');
 
   const graphs = [...(currentUserData.mockTestGraphs || [])];
   const graph = graphs.find(g => g.id === graphId);
@@ -10791,7 +10810,7 @@ async function saveMockTestEntryForm(graphId) {
 graph.entries.push({ id: genMtgId('mte'), mockName, obtained, total, accuracy, correct, wrong, addedAt: Date.now() });
   }
   await saveMockTestGraphs(graphs);
-  toast(editingId ? '✅ Updated!' : '✅ Entry যোগ হলো!');
+  toast(editingId ? '✅ Updated!' : '✅ Entry added!');
 }
 
 function editMockTestEntry(graphId, entryId) {
@@ -10822,13 +10841,13 @@ function cancelMockTestEdit(graphId) {
 }
 
 async function deleteMockTestEntry(graphId, entryId) {
-  if(!confirm('এই entry-টা মুছে ফেলবে?')) return;
+  if(!confirm('Delete this entry?')) return;
   const graphs = [...(currentUserData.mockTestGraphs || [])];
   const graph = graphs.find(g => g.id === graphId);
   if(!graph) return;
   graph.entries = graph.entries.filter(e => e.id !== entryId);
   await saveMockTestGraphs(graphs);
-  toast('Entry মুছে ফেলা হলো');
+  toast('Entry deleted');
 }
 
 async function initAdvancedAnalytics() {
@@ -12979,7 +12998,7 @@ ptToggle = function (pid, vid) {
     if (shown('notif-panel-overlay')) return closeNotificationPanel(), true;
     if (shown('drawer-page-overlay')) {
       if (has('note-editor', 'active')) {
-        if (confirm('Save na kore note theke ber hobe?')) closeNoteEditor();
+        if (confirm('Leave this note without saving?')) closeNoteEditor();
         return true;
       }
       return closeDrawerPage(), true;
@@ -13004,9 +13023,78 @@ ptToggle = function (pid, vid) {
     if (unwinding) { unwinding = false; return; }
     if (typeof ptCur !== 'undefined' && ptCur) return; // lecture player closes itself
     if (closeTop()) return;
-    toast('Abar back chaple app bondho hobe');
+    toast('Press back again to exit');
     if (history.state && history.state.vm) { unwinding = true; history.go(-history.state.vm); }
   }, true);
+})();
+</script>
+<div class="modal-overlay" id="greet-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal" style="text-align:center">
+    <img id="greet-img" alt="" style="width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-gold)">
+    <div class="modal-title" id="greet-title" style="margin:12px 0 4px;padding:0"></div>
+    <p id="greet-quote" style="color:var(--text-secondary);font-style:italic;margin:0 0 16px"></p>
+    <div id="greet-stats" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px"></div>
+    <button class="btn-primary" style="width:100%" onclick="document.getElementById('greet-modal').classList.remove('open')">Start my day 🌿</button>
+  </div>
+</div>
+<script>
+// ── Daily greeting: once per day, on the first open ──
+(function () {
+  const QUOTES = [
+    'Small steps every day add up to big results.',
+    'You do not need a perfect day, just a focused hour.',
+    'Discipline carries you when motivation is away.',
+    'Revise today what you want to remember in the exam hall.',
+    'Start with one task. Momentum will follow.',
+    'Your only race is with the person you were yesterday.',
+    'Consistency turns a hard syllabus into a finished one.'
+  ];
+  const $ = id => document.getElementById(id);
+  const yesterday = () => { const d = new Date(getLocalDateString() + 'T12:00:00'); d.setDate(d.getDate() - 1); return d.toLocaleDateString('sv-SE'); };
+  const stat = (icon, label, value) => `<div class="card" style="padding:12px;margin:0"><div>${icon}</div><b style="font-size:1.15rem">${value}</b><div style="font-size:.72rem;color:var(--text-muted)">${label}</div></div>`;
+
+  window.vmShowGreeting = async function () {
+    const y = yesterday(); let u = currentUserData || {};
+    const list = allTasks.filter(t => !t.dueDate || t.dueDate === y);
+    const done = list.filter(t => isTaskDoneToday(t, y)).length;
+    const tasks = list.length ? Math.round(done / list.length * 100) + '%' : '—';
+    const h = new Date().getHours();
+    const hi = h < 4 ? 'Hello' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+    $('greet-img').src = u.avatarUrl || AVATAR_URLS[0];
+    $('greet-title').textContent = `${hi}, ${u.name || 'Scholar'}!`;
+    $('greet-quote').textContent = QUOTES[new Date().getDate() % QUOTES.length];
+    let focus = '…';
+    const challenge = () => {
+      const l = wcList();
+      if (!l.length) return 'None';
+      if (!wcReady()) return '…';
+      return Math.round(l.reduce((s, c) => s + (c.done ? 1 : Math.min(1, wcValues(c.type).total / c.target)), 0) / l.length * 100) + '%';
+    };
+    const draw = () => $('greet-stats').innerHTML =
+      stat('🔥', 'Current streak', (u = currentUserData || u, (u.streak || 0) + ' days')) +
+      stat('✅', "Yesterday's tasks", tasks) +
+      stat('⏳', "Yesterday's focus", focus) +
+      stat('🏆', 'Weekly challenge', challenge());
+    draw(); $('greet-modal').classList.add('open');
+    setTimeout(draw, 4000); setTimeout(draw, 8000); // challenge totals arrive late
+    try {
+      const snap = await db.collection('timerLogs').where('uid', '==', currentUser.uid).where('date', '==', y).get();
+      const min = Math.round(snap.docs.reduce((s, d) => s + (d.data().seconds || 0), 0) / 60);
+      focus = `${Math.floor(min / 60)}h ${min % 60}m`;
+    } catch (e) { console.warn('Greeting focus time:', e); focus = '—'; }
+    draw();
+  };
+
+  let waiting = 0;
+  setInterval(() => {
+    if (!currentUser || !currentUserData || !$('app-screen').classList.contains('active') || $('loading')?.offsetParent) return;
+    const key = 'vm_greet_' + currentUser.uid, today = getLocalDateString();
+    try { if (localStorage.getItem(key) === today) return; } catch (e) { return; }
+    // wait for data, and never cover another pop-up or the timer
+    if (++waiting < 3 || document.querySelector('.modal-overlay.open, .cmodal-overlay.show, #timer-fullscreen.open')) return;
+    localStorage.setItem(key, today); waiting = 0;
+    vmShowGreeting();
+  }, 1000);
 })();
 </script>
 </body>
