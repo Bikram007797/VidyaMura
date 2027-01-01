@@ -104,7 +104,7 @@
 [data-theme="light"] #drawer-page-overlay { background: #f7f3ec; }
 [data-theme="light"] .home-exam-box { background: linear-gradient(135deg,#2e7a52,#1f5e3e); }
 [data-theme="light"] .home-goal-card { background: #fff; }
-[data-theme="light"] .home-goal-label { color: rgba(160,112,10,0.75); }
+[data-theme="light"] .home-goal-label { color: var(--gold-text, rgba(160,112,10,0.75)); }
 [data-theme="light"] .home-goal-text { color: var(--text-secondary); }
 [data-theme="light"] .xp-badge { background: #f0ede6; border-color: rgba(100,70,10,0.2); }
 [data-theme="light"] .journal-history-item { background: #f7f3ec; border-color: rgba(100,70,10,0.12); }
@@ -127,7 +127,7 @@
 /* .home-exam-box keeps its own colorful gradient in light mode (already set above), so its text
    needs to stay light/white rather than switching to the standard dark text variables. */
 [data-theme="light"] .home-exam-label { color: rgba(255,255,255,0.85); }
-[data-theme="light"] .home-exam-name  { color: #ffe9b3; }
+[data-theme="light"] .home-exam-name  { color: var(--gold-text, #ffe9b3); }
 [data-theme="light"] .home-exam-date  { color: rgba(255,255,255,0.72); }
 [data-theme="light"] .home-cd-val     { color: #ffffff; }
 [data-theme="light"] .home-cd-sep     { color: rgba(255,255,255,0.6); }
@@ -966,7 +966,7 @@ select {
   background: radial-gradient(circle, rgba(212,168,75,0.1), transparent 70%); pointer-events: none;
 }
 .home-goal-icon { font-size: 22px; flex-shrink: 0; }
-.home-goal-label { font-size: 0.73rem; letter-spacing: 1px; color: rgba(212,168,75,0.5); font-weight: 600; text-transform: uppercase; margin-bottom: 3px; }
+.home-goal-label { font-size: 0.73rem; letter-spacing: 1px; color: var(--gold-text, rgba(212,168,75,0.5)); font-weight: 600; text-transform: uppercase; margin-bottom: 3px; }
 .home-goal-text { font-size: 0.88rem; color: rgba(240,234,220,0.75); line-height: 1.4; }
 .home-goal-edit {
   background: rgba(212,168,75,0.1); border: 1px solid rgba(212,168,75,0.28);
@@ -1387,7 +1387,7 @@ select {
   display: flex; align-items: center; gap: 3px;
   background: rgba(10,14,10,0.55); backdrop-filter: blur(2px);
   border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
-  padding: 2px 7px 2px 4px; font-size: 0.68rem; font-weight: 700; color: #eae6d9;
+  padding: 2px 7px 2px 4px; font-size: 0.68rem; font-weight: 700; color: var(--text-primary);
 }
 .forest-species-badge-item svg { display: block; }
 @keyframes treeShuffleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
@@ -1555,7 +1555,7 @@ select {
 }
 .guild-wallet-item { text-align: center; }
 .guild-wallet-val { font-family: var(--font-head); font-size: 1.3rem; font-weight: 700; color: #4ade80; }
-.guild-wallet-lbl { font-size: 0.73rem; color: #b45309; letter-spacing: 0.4px; margin-top: 2px; }
+.guild-wallet-lbl { font-size: 0.73rem; color: var(--gold-text, #b45309); letter-spacing: 0.4px; margin-top: 2px; }
 .guild-wallet-div { width: 1px; height: 38px; background: linear-gradient(to bottom, transparent, #b45309, transparent); }
 .guild-filter-wrap { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
 .guild-filter-btn {
@@ -1620,14 +1620,14 @@ border: 2px solid #3d6b4a; background: #0f1a12; color: var(--accent-green);
 
 .guild-btn { padding: 7px 4px; border-radius: 12px; font-size: 0.72rem; font-weight: 700; font-family: var(--font-head); letter-spacing: 0.3px; }
 .guild-item-cat {
-  font-size: 0.62rem; color: #d97706; text-transform: uppercase; letter-spacing: 1px;
+  font-size: 0.62rem; color: var(--gold-text, #d97706); text-transform: uppercase; letter-spacing: 1px;
   font-weight: 700; margin-top: 8px; opacity: 0.85;
 }
 .guild-item-name {
-  font-family: var(--font-head); font-size: 0.88rem; font-weight: 700; color: #fde68a;
+  font-family: var(--font-head); font-size: 0.88rem; font-weight: 700; color: var(--gold-text, #fde68a);
   min-height: 2.2rem; line-height: 1.25; margin-top: 2px;
 }
-.guild-item-price { font-size: 0.76rem; margin-bottom: 3px; font-weight: 600; color: #fbbf24; }
+.guild-item-price { font-size: 0.76rem; margin-bottom: 3px; font-weight: 600; color: var(--gold-text, #fbbf24); }
 .guild-item-owned { font-size: 0.71rem; margin-bottom: 4px; color: var(--text-secondary); }
 
 .guild-item-btns { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 6px; }
@@ -2278,7 +2278,7 @@ border: 2px solid #3d6b4a; background: #0f1a12; color: var(--accent-green);
   overflow: hidden;
   background: linear-gradient(135deg, #1d2a22, #24352b 45%, #2f4536 100%);
   border: 1px solid var(--accent-gold);
-  color: #f3d9a4;
+  color: var(--gold-text, #f3d9a4);
   transition: transform 0.15s ease;
   animation: certGlow 2.6s ease-in-out infinite;
 }
@@ -2761,7 +2761,7 @@ body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:non
 body::before{top:-40vmax;left:-35vmax;background:radial-gradient(circle,rgba(136,179,148,.28),transparent 65%);animation:drift 18s ease-in-out infinite alternate}
 body::after{bottom:-45vmax;right:-35vmax;background:radial-gradient(circle,rgba(229,192,123,.20),transparent 65%);animation:drift 24s ease-in-out infinite alternate-reverse}
 @keyframes drift{to{transform:translate(12vmax,9vmax) scale(1.15)}}
-html body :is(.card,.stat-card,.tcard,.task-card,.shop-card,.note-card,.home-task-card,.home-goal-card,.ach-card,.dq-exam-card,.dq-course-card,.guild-item-card,.arena-card,.pt-card,.mtg-card,.notif-card){background:var(--glass);border-color:var(--edge);box-shadow:var(--shine),var(--shadow-card)}
+html body :is(.card,.stat-card,.tcard,.task-card,.shop-card,.note-card,.home-task-card,.home-goal-card,.ach-card,.dq-exam-card,.dq-course-card,.guild-item-card,.arena-card,.pt-card,.mtg-card,.notif-card,.da-stat-card,.profile-stat-block,.arena-mini-stat){background:var(--glass);border-color:var(--edge);box-shadow:var(--shine),var(--shadow-card)}
 /* Real blur only on a few floating layers, to avoid lag */
 html body :is(.top-bar,.bottom-nav,.fab-menu,.modal,.cmodal){background:var(--glass-strong);border:1px solid var(--edge);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
 html body :is(.modal-overlay,.cmodal-overlay){background:rgba(0,0,0,.5);backdrop-filter:none;align-items:center;padding:16px}
@@ -2769,6 +2769,43 @@ html body :is(.modal,.cmodal){border-radius:26px;box-shadow:var(--shine),0 24px 
 html body :is(.modal::before,.cmodal-handle,.modal-handle){display:none}
 @keyframes pop{from{transform:scale(.88);opacity:0}}
 @media (prefers-reduced-motion:reduce){body::before,body::after,.modal,.cmodal{animation:none!important}}
+
+/* Light mode: old solid white rules were hiding the glass and ambient light */
+:root[data-theme="light"] body{background:transparent}
+:root[data-theme="light"] body::before{background:radial-gradient(circle,rgba(46,150,96,.42),transparent 65%)}
+:root[data-theme="light"] body::after{background:radial-gradient(circle,rgba(224,142,36,.40),transparent 65%)}
+:root[data-theme="light"] body :is(.card,.stat-card,.tcard,.task-card,.shop-card,.note-card,.home-task-card,.home-goal-card,.ach-card,.dq-exam-card,.dq-course-card,.guild-item-card,.arena-card,.pt-card,.mtg-card,.notif-card,.da-stat-card,.profile-stat-block,.arena-mini-stat){background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(100,70,10,.10),0 8px 22px rgba(80,60,20,.14)}
+:root[data-theme="light"] body :is(.top-bar,.bottom-nav,.fab-menu){background:rgba(255,255,255,.55);border-color:rgba(100,70,10,.16)}
+:root[data-theme="light"] body :is(.modal,.cmodal){background:rgba(255,255,255,.78);border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 24px 60px rgba(60,45,15,.30)}
+:root[data-theme="light"] body :is(.modal-overlay,.cmodal-overlay){background:rgba(50,45,30,.32)}
+
+/* Light theme: its own palette */
+:root[data-theme="light"]{--bg-deep:#f3f5f0;--bg-card:#ffffff;--bg-elevated:#e9eee8;--bg-hover:#dde5de;
+--text-primary:#14201a;--text-secondary:#36453d;--text-muted:#56635b;--accent-gold:#7d5200;--accent-gold-dim:#8f6310;
+--accent-purple:#1f6b45;--accent-purple-bright:#14532f;--accent-cyan:#145a78;--accent-green:#1f6b45;--accent-red:#a82f2f;--accent-orange:#9a4d00;
+--border:rgba(30,70,50,.18);--border-bright:rgba(30,70,50,.36)}
+:root[data-theme="light"] .nav-item{color:var(--text-muted)}
+:root[data-theme="light"] .nav-item.active{color:var(--accent-purple)}
+:root[data-theme="light"] .app-logo{background:none;-webkit-text-fill-color:var(--accent-purple);color:var(--accent-purple);text-shadow:none;filter:none;animation:none}
+:root[data-theme="light"] .ach-filter-tab.active{color:#fff}
+:root[data-theme="light"]{--accent-gold:#0d4f6b;--accent-gold-dim:#256a85;--gold:#0d4f6b;--gold-text:#0d4f6b}
+:root[data-theme="light"] .app-logo,:root[data-theme="light"] .guild-title,:root[data-theme="light"] .page-title-glow{background:none;-webkit-text-fill-color:#0d4f6b;color:#0d4f6b;text-shadow:none;filter:none;animation:none}
+:root[data-theme="light"] :is(h1,h2,h3,h4,[class*="title"],[class*="heading"]){text-shadow:none}
+:root[data-theme="light"] .fs-btn-pause{color:#fff}
+:root[data-theme="light"] .home-challenge-highlight .home-goal-edit{color:#fff}
+:root[data-theme="light"] .shop-card .sc-rare-badge{color:#fff}
+:root[data-theme="light"] .forest-round-btn-pause{color:#fff}
+:root[data-theme="light"] .avatar-upload-badge{color:#fff}
+:root[data-theme="light"] .view-toggle-btn.active{color:#fff}
+:root[data-theme="light"] .journal-save-btn{color:#fff}
+:root[data-theme="light"] .report-btn{color:#fff}
+:root[data-theme="light"] .ach-filter-tab.active{color:#fff}
+:root[data-theme="light"] .btn-claim{color:#fff}
+:root[data-theme="light"] .wc-claim{color:#fff}
+:root[data-theme="light"] .home-goal-edit{color:#0d4f6b}
+:root[data-theme="light"] .home-challenge-highlight .home-goal-edit{color:#fff}
+:root[data-theme="light"] :is(.home-exam-box .home-exam-name,.home-exam-box [style*="--accent-gold"]){color:#fff}
+:root[data-theme="light"] .home-goal-label{color:#0d4f6b}
 </style>
 </head>
 <body>
@@ -2778,7 +2815,7 @@ html body :is(.modal::before,.cmodal-handle,.modal-handle){display:none}
 <div class="loader-logo"><span class="loader-logo-icon">⛩️</span><span class="loader-logo-text">VidyaMura</span></div>
  <div class="loader-tagline">CULTIVATE · GROW · FLOURISH</div>
   <div class="loader-bar"><div class="loader-fill"></div></div>
-  <div class="loader-info">v5.0 · Developed by Bikr@m</div>
+  <div class="loader-info">v6.0 · Developed by Bikr@m</div>
 </div>
 
 <!-- CHART FULLSCREEN OVERLAY -->
@@ -2826,7 +2863,7 @@ html body :is(.modal::before,.cmodal-handle,.modal-handle){display:none}
     
   </div>
   <div style="text-align:center; color:var(--text-muted); font-size: 0.75rem; margin-top: 24px; font-family: var(--font-head); letter-spacing: 1px;">
-      v5.0 · Developed by Bikr@m
+      v6.0 · Developed by Bikr@m
     </div>
 </div>
 </div>
@@ -3053,9 +3090,9 @@ html body :is(.modal::before,.cmodal-handle,.modal-handle){display:none}
       <div style="text-align:center;margin-bottom:14px">
         <img id="gdesc-img" src="" alt="" style="width:80px;height:80px;object-fit:contain;margin:0 auto 8px;display:block;background:linear-gradient(135deg,#451a03,#78350f);border-radius:12px;padding:8px;border:2px solid #92400e" onerror="this.style.display='none'">
         <div style="font-family:var(--font-head);font-size:1rem;color:var(--accent-gold);font-weight:700" id="gdesc-name">—</div>
-        <div style="font-size: 0.76rem;color:#d97706;margin-top:3px" id="gdesc-cat">—</div>
+        <div style="font-size: 0.76rem;color:var(--gold-text, #d97706);margin-top:3px" id="gdesc-cat">—</div>
       </div>
-      <p style="font-size: 0.84rem;color:#fde68a;line-height:1.6;background:rgba(180,83,9,0.1);border:1px solid #78350f;border-radius:10px;padding:12px;margin-bottom:12px" id="gdesc-desc">—</p>
+      <p style="font-size: 0.84rem;color:var(--gold-text, #fde68a);line-height:1.6;background:rgba(180,83,9,0.1);border:1px solid #78350f;border-radius:10px;padding:12px;margin-bottom:12px" id="gdesc-desc">—</p>
       <div style="display:flex;gap:8px;justify-content:center">
         <span style="background:#1a0000;border:1px solid #dc2626;color:#f87171;padding:4px 12px;border-radius:20px;font-size: 0.76rem;font-weight:700" id="gdesc-power">⚡ Power: —</span>
         <span style="background:linear-gradient(135deg,#b45309,#92400e);color:#fef3c7;padding:4px 12px;border-radius:20px;font-size: 0.76rem;font-weight:700" id="gdesc-price">— pts</span>
@@ -3619,13 +3656,13 @@ html body :is(.modal::before,.cmodal-handle,.modal-handle){display:none}
   <p style="font-size: 0.75rem;color:var(--text-muted);margin-bottom:10px">Your SCHOLAR'S SCROLL — full stats, streaks and consistency.</p>
   
   <!-- 👇 এখান থেকে Report Card HTML শুরু 👇 -->
-  <div id="report-card-export" style="display: none; background: #121614; color: #eae6d9; width: 100%; max-width: 420px; padding: 32px; font-family: 'Nunito', sans-serif; border: 2px solid rgba(229, 192, 123, 0.4); border-radius: 24px; box-sizing: border-box; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+  <div id="report-card-export" style="display: none; background: #121614; color: var(--text-primary); width: 100%; max-width: 420px; padding: 32px; font-family: 'Nunito', sans-serif; border: 2px solid rgba(229, 192, 123, 0.4); border-radius: 24px; box-sizing: border-box; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
     
     <!-- Report Header -->
     <div style="text-align: center; border-bottom: 1px solid rgba(229, 192, 123, 0.2); padding-bottom: 24px; margin-bottom: 24px;">
       <div style="font-size: 2.5rem; margin-bottom: 8px;">⛩️</div>
-      <div style="font-family: 'Shippori Mincho', serif; font-size: 1.6rem; color: #e5c07b; font-weight: 700; letter-spacing: 2px; margin-bottom: 4px;">VIDYAMURA</div>
-      <div style="font-size: 0.8rem; color: #a88c56; letter-spacing: 4px; text-transform: uppercase;">Scholar's Scroll <span style="font-size: 0.6rem; color: #737063; letter-spacing: 1px; font-weight: bold;">v5.0</span></div>
+      <div style="font-family: 'Shippori Mincho', serif; font-size: 1.6rem; color: var(--accent-gold); font-weight: 700; letter-spacing: 2px; margin-bottom: 4px;">VIDYAMURA</div>
+      <div style="font-size: 0.8rem; color: var(--gold-text, #a88c56); letter-spacing: 4px; text-transform: uppercase;">Scholar's Scroll <span style="font-size: 0.6rem; color: var(--text-muted); letter-spacing: 1px; font-weight: bold;">v6.0</span></div>
     </div>
 
     <!-- User Profile Section -->
@@ -3634,56 +3671,56 @@ html body :is(.modal::before,.cmodal-handle,.modal-handle){display:none}
         <img id="rc-avatar" src="https://i.pravatar.cc/150?u=default" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
       </div>
       <div>
-        <div id="rc-user-name" style="font-family: 'Shippori Mincho', serif; font-size: 1.3rem; font-weight: 700; color: #eae6d9; margin-bottom: 4px;">Warrior Name</div>
-        <div id="rc-user-tagline" style="font-size: 0.8rem; color: #b5b09f; font-style: italic;">"Small steps, steady growth."</div>
-        <div id="rc-joined-date" style="font-size: 0.75rem; color: #88b394; margin-top: 4px; font-weight: 600;">🌱 Villager since Jul 2025</div>
+        <div id="rc-user-name" style="font-family: 'Shippori Mincho', serif; font-size: 1.3rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">Warrior Name</div>
+        <div id="rc-user-tagline" style="font-size: 0.8rem; color: var(--text-secondary); font-style: italic;">"Small steps, steady growth."</div>
+        <div id="rc-joined-date" style="font-size: 0.75rem; color: var(--accent-purple); margin-top: 4px; font-weight: 600;">🌱 Villager since Jul 2025</div>
       </div>
     </div>
 
     <!-- Stats Grid -->
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px;">
       <div style="background: rgba(27, 33, 30, 0.6); border: 1px solid rgba(229, 192, 123, 0.15); border-radius: 12px; padding: 12px; text-align: center;">
-        <div id="rc-task-done" style="font-family: 'Shippori Mincho', serif; font-size: 1.4rem; font-weight: 700; color: #e5c07b; margin-bottom: 2px;">0</div>
-        <div style="font-size: 0.65rem; color: #737063; letter-spacing: 0.5px; text-transform: uppercase;">Tasks Done</div>
+        <div id="rc-task-done" style="font-family: 'Shippori Mincho', serif; font-size: 1.4rem; font-weight: 700; color: var(--accent-gold); margin-bottom: 2px;">0</div>
+        <div style="font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase;">Tasks Done</div>
       </div>
       <div style="background: rgba(27, 33, 30, 0.6); border: 1px solid rgba(229, 192, 123, 0.15); border-radius: 12px; padding: 12px; text-align: center;">
-        <div id="rc-assignment-comp" style="font-family: 'Shippori Mincho', serif; font-size: 1.4rem; font-weight: 700; color: #e5c07b; margin-bottom: 2px;">0%</div>
-        <div style="font-size: 0.65rem; color: #737063; letter-spacing: 0.5px; text-transform: uppercase;">Assignments</div>
+        <div id="rc-assignment-comp" style="font-family: 'Shippori Mincho', serif; font-size: 1.4rem; font-weight: 700; color: var(--accent-gold); margin-bottom: 2px;">0%</div>
+        <div style="font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase;">Assignments</div>
       </div>
       <div style="background: rgba(27, 33, 30, 0.6); border: 1px solid rgba(229, 192, 123, 0.15); border-radius: 12px; padding: 12px; text-align: center;">
-        <div id="rc-task-hours" style="font-family: 'Shippori Mincho', serif; font-size: 1.4rem; font-weight: 700; color: #6ba4b8; margin-bottom: 2px;">0h</div>
-        <div style="font-size: 0.65rem; color: #737063; letter-spacing: 0.5px; text-transform: uppercase;">Task Hours</div>
+        <div id="rc-task-hours" style="font-family: 'Shippori Mincho', serif; font-size: 1.4rem; font-weight: 700; color: var(--accent-cyan); margin-bottom: 2px;">0h</div>
+        <div style="font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase;">Task Hours</div>
       </div>
       <div style="background: rgba(27, 33, 30, 0.6); border: 1px solid rgba(229, 192, 123, 0.15); border-radius: 12px; padding: 12px; text-align: center;">
-        <div id="rc-timer-time" style="font-family: 'Shippori Mincho', serif; font-size: 1.4rem; font-weight: 700; color: #6ba4b8; margin-bottom: 2px;">0h</div>
-        <div style="font-size: 0.65rem; color: #737063; letter-spacing: 0.5px; text-transform: uppercase;">Timer Hours</div>
+        <div id="rc-timer-time" style="font-family: 'Shippori Mincho', serif; font-size: 1.4rem; font-weight: 700; color: var(--accent-cyan); margin-bottom: 2px;">0h</div>
+        <div style="font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase;">Timer Hours</div>
       </div>
     </div>
 
     <!-- Highlights Section -->
     <div style="background: linear-gradient(145deg, rgba(37, 45, 41, 0.4), rgba(18, 22, 20, 0.8)); border: 1px solid rgba(136, 179, 148, 0.3); border-radius: 16px; padding: 16px; margin-bottom: 24px;">
-      <div style="font-size: 0.75rem; color: #88b394; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; text-align: center;">Performance Highlights</div>
+      <div style="font-size: 0.75rem; color: var(--accent-purple); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; text-align: center;">Performance Highlights</div>
       
       <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.85rem;">
-        <span style="color: #b5b09f;">Efficiency (Task/Time)</span>
-        <span id="rc-efficiency" style="color: #eae6d9; font-weight: 700;">0%</span>
+        <span style="color: var(--text-secondary);">Efficiency (Task/Time)</span>
+        <span id="rc-efficiency" style="color: var(--text-primary); font-weight: 700;">0%</span>
       </div>
       <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.85rem;">
-        <span style="color: #b5b09f;">Total Focus Sessions</span>
-        <span id="rc-total-sessions" style="color: #eae6d9; font-weight: 700;">0</span>
+        <span style="color: var(--text-secondary);">Total Focus Sessions</span>
+        <span id="rc-total-sessions" style="color: var(--text-primary); font-weight: 700;">0</span>
       </div>
       <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
-        <span style="color: #b5b09f;">Longest Deep Focus</span>
-        <span id="rc-longest-session" style="color: #eae6d9; font-weight: 700;">0 min</span>
+        <span style="color: var(--text-secondary);">Longest Deep Focus</span>
+        <span id="rc-longest-session" style="color: var(--text-primary); font-weight: 700;">0 min</span>
       </div>
     </div>
 
     <!-- Consistency Bars -->
     <div style="margin-bottom: 28px;">
-      <div style="font-size: 0.8rem; color: #e5c07b; font-weight: 700; margin-bottom: 12px; letter-spacing: 0.5px;">Consistency Tracker</div>
+      <div style="font-size: 0.8rem; color: var(--accent-gold); font-weight: 700; margin-bottom: 12px; letter-spacing: 0.5px;">Consistency Tracker</div>
       
       <div style="margin-bottom: 10px;">
-        <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: #b5b09f; margin-bottom: 4px;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 4px;">
           <span>This Week</span><span id="rc-weekly-text">0%</span>
         </div>
         <div style="background: #252d29; border-radius: 6px; height: 6px; overflow: hidden;">
@@ -3692,7 +3729,7 @@ html body :is(.modal::before,.cmodal-handle,.modal-handle){display:none}
       </div>
       
       <div style="margin-bottom: 10px;">
-        <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: #b5b09f; margin-bottom: 4px;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 4px;">
           <span>This Month</span><span id="rc-monthly-text">0%</span>
         </div>
         <div style="background: #252d29; border-radius: 6px; height: 6px; overflow: hidden;">
@@ -3701,7 +3738,7 @@ html body :is(.modal::before,.cmodal-handle,.modal-handle){display:none}
       </div>
 
       <div>
-        <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: #b5b09f; margin-bottom: 4px;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 4px;">
           <span>This Year</span><span id="rc-yearly-text">0%</span>
         </div>
         <div style="background: #252d29; border-radius: 6px; height: 6px; overflow: hidden;">
@@ -3714,29 +3751,29 @@ html body :is(.modal::before,.cmodal-handle,.modal-handle){display:none}
     <div style="display: flex; justify-content: space-around; border-top: 1px dashed rgba(229, 192, 123, 0.2); border-bottom: 1px dashed rgba(229, 192, 123, 0.2); padding: 16px 0; margin-bottom: 24px;">
       <div style="text-align: center;">
         <div id="rc-current-aura" style="font-size: 0.9rem; color: #a3cbb0; font-weight: 700; margin-bottom: 2px;">🌑 Dormant</div>
-        <div style="font-size: 0.6rem; color: #737063; text-transform: uppercase; letter-spacing: 0.5px;">Current Aura</div>
+        <div style="font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Current Aura</div>
       </div>
       <div style="width: 1px; background: rgba(229, 192, 123, 0.2);"></div>
       <div style="text-align: center;">
-        <div id="rc-journey-level" style="font-size: 0.9rem; color: #e5c07b; font-weight: 700; margin-bottom: 2px;">Nava Shishya</div>
-        <div style="font-size: 0.6rem; color: #737063; text-transform: uppercase; letter-spacing: 0.5px;">Journey Level</div>
+        <div id="rc-journey-level" style="font-size: 0.9rem; color: var(--accent-gold); font-weight: 700; margin-bottom: 2px;">Nava Shishya</div>
+        <div style="font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Journey Level</div>
       </div>
       <div style="width: 1px; background: rgba(229, 192, 123, 0.2);"></div>
       <div style="text-align: center;">
         <div id="rc-prana-level" style="font-size: 0.9rem; color: #c4756c; font-weight: 700; margin-bottom: 2px;">⚡ 0.0</div>
-        <div style="font-size: 0.6rem; color: #737063; text-transform: uppercase; letter-spacing: 0.5px;">Prana</div>
+        <div style="font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Prana</div>
       </div>
     </div>
 
     <!-- Footer Stats -->
-    <div style="display: flex; justify-content: center; gap: 16px; font-size: 0.75rem; color: #b5b09f; margin-bottom: 20px;">
-      <span>✨ <span id="rc-total-xp" style="font-weight: 700; color: #eae6d9;">0</span> XP</span>
-      <span>🌲 <span id="rc-trees" style="font-weight: 700; color: #eae6d9;">0</span> Trees</span>
-      <span>🎒 <span id="rc-items" style="font-weight: 700; color: #eae6d9;">0</span> Items</span>
+    <div style="display: flex; justify-content: center; gap: 16px; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 20px;">
+      <span>✨ <span id="rc-total-xp" style="font-weight: 700; color: var(--text-primary);">0</span> XP</span>
+      <span>🌲 <span id="rc-trees" style="font-weight: 700; color: var(--text-primary);">0</span> Trees</span>
+      <span>🎒 <span id="rc-items" style="font-weight: 700; color: var(--text-primary);">0</span> Items</span>
     </div>
 
     <!-- Date / Signature -->
-    <div id="rc-date" style="text-align: center; font-size: 0.7rem; color: #737063; font-style: italic;">
+    <div id="rc-date" style="text-align: center; font-size: 0.7rem; color: var(--text-muted); font-style: italic;">
       Generated on --/--/----
     </div>
 
@@ -3753,7 +3790,7 @@ html body :is(.modal::before,.cmodal-handle,.modal-handle){display:none}
 </div>
 
 <!-- 👇 Updated Hidden Certificate Layout 👇 -->
-<div id="certificate-export" style="display: none; width: 900px; height: 650px; background: radial-gradient(circle at center, #1b211e 0%, #121614 100%); color: #eae6d9; font-family: 'Nunito', sans-serif; border: 8px solid #2a332d; outline: 2px solid #e5c07b; outline-offset: -12px; padding: 40px; box-sizing: border-box; text-align: center; position: relative; overflow: hidden;">
+<div id="certificate-export" style="display: none; width: 900px; height: 650px; background: radial-gradient(circle at center, #1b211e 0%, #121614 100%); color: var(--text-primary); font-family: 'Nunito', sans-serif; border: 8px solid #2a332d; outline: 2px solid #e5c07b; outline-offset: -12px; padding: 40px; box-sizing: border-box; text-align: center; position: relative; overflow: hidden;">
   
   <!-- Corner Decorations -->
   <div style="position: absolute; top: 15px; left: 15px; font-size: 2rem; opacity: 0.5;">⛩️</div>
@@ -3762,22 +3799,22 @@ html body :is(.modal::before,.cmodal-handle,.modal-handle){display:none}
   <div style="position: absolute; bottom: 15px; right: 15px; font-size: 2rem; opacity: 0.5;">⛩️</div>
 
   <!-- Header -->
-  <div style="font-family: 'Shippori Mincho', serif; font-size: 2.2rem; color: #e5c07b; letter-spacing: 6px; margin-top: 10px;">VIDYAMURA</div>
-  <div style="font-size: 0.9rem; color: #a88c56; letter-spacing: 10px; text-transform: uppercase; margin-bottom: 35px; margin-top: 5px;">Scroll of Mastery</div>
+  <div style="font-family: 'Shippori Mincho', serif; font-size: 2.2rem; color: var(--accent-gold); letter-spacing: 6px; margin-top: 10px;">VIDYAMURA</div>
+  <div style="font-size: 0.9rem; color: var(--gold-text, #a88c56); letter-spacing: 10px; text-transform: uppercase; margin-bottom: 35px; margin-top: 5px;">Scroll of Mastery</div>
 
-  <div style="font-size: 1.1rem; color: #b5b09f; margin-bottom: 10px; font-style: italic;">This honor is hereby bestowed upon</div>
+  <div style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 10px; font-style: italic;">This honor is hereby bestowed upon</div>
   
   <!-- Name -->
-  <div id="cert-user-name" style="font-family: 'Shippori Mincho', serif; font-size: 3.5rem; color: #eae6d9; font-weight: 700; margin-bottom: 25px; border-bottom: 2px solid rgba(229, 192, 123, 0.4); display: inline-block; padding: 0 50px; padding-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+  <div id="cert-user-name" style="font-family: 'Shippori Mincho', serif; font-size: 3.5rem; color: var(--text-primary); font-weight: 700; margin-bottom: 25px; border-bottom: 2px solid rgba(229, 192, 123, 0.4); display: inline-block; padding: 0 50px; padding-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
     Warrior Name
   </div>
 
  
   <!-- Description Body (সব ডাটা এখানে যোগ করা হয়েছে) -->
-  <div style="font-size: 1.05rem; color: #b5b09f; line-height: 1.9; margin-bottom: 40px; padding: 0 60px;">
-    Across <span id="cert-journey-days" style="color: #e5c07b; font-weight: 700; font-size: 1.3rem; font-family: 'Shippori Mincho', serif;">0 days</span> of quiet, unwavering practice, this warrior has walked the path of discipline and mastered the inner self — rising to the prestigious rank of <span id="cert-rank" style="color: #e5c07b; font-size: 1.4rem; font-weight: 700; font-family: 'Shippori Mincho', serif;">Aura</span> and reaching Journey Level <span id="cert-journey-level" style="color: #e5c07b; font-weight: bold;">Lv.0</span>.
+  <div style="font-size: 1.05rem; color: var(--text-secondary); line-height: 1.9; margin-bottom: 40px; padding: 0 60px;">
+    Across <span id="cert-journey-days" style="color: var(--accent-gold); font-weight: 700; font-size: 1.3rem; font-family: 'Shippori Mincho', serif;">0 days</span> of quiet, unwavering practice, this warrior has walked the path of discipline and mastered the inner self — rising to the prestigious rank of <span id="cert-rank" style="color: var(--accent-gold); font-size: 1.4rem; font-weight: 700; font-family: 'Shippori Mincho', serif;">Aura</span> and reaching Journey Level <span id="cert-journey-level" style="color: var(--accent-gold); font-weight: bold;">Lv.0</span>.
     <br><br>
-    Through steadfast dedication, they have upheld an overall task completion of <span id="cert-task-comp" style="color: #6ba4b8; font-weight: bold; font-size: 1.2rem;">0%</span> and a work efficiency of <span id="cert-efficiency" style="color: #6ba4b8; font-weight: bold; font-size: 1.2rem;">0%</span>. Their tireless efforts have amassed <span id="cert-xp" style="color: #88b394; font-weight: bold; font-size: 1.2rem;">0 XP</span> and nurtured <span id="cert-trees" style="color: #88b394; font-weight: bold; font-size: 1.2rem;">0 Trees</span> of focus in our village.
+    Through steadfast dedication, they have upheld an overall task completion of <span id="cert-task-comp" style="color: var(--accent-cyan); font-weight: bold; font-size: 1.2rem;">0%</span> and a work efficiency of <span id="cert-efficiency" style="color: var(--accent-cyan); font-weight: bold; font-size: 1.2rem;">0%</span>. Their tireless efforts have amassed <span id="cert-xp" style="color: var(--accent-purple); font-weight: bold; font-size: 1.2rem;">0 XP</span> and nurtured <span id="cert-trees" style="color: var(--accent-purple); font-weight: bold; font-size: 1.2rem;">0 Trees</span> of focus in our village.
   </div>
 
   <!-- Footer Signatures (Fixed at the bottom) -->
@@ -3785,8 +3822,8 @@ html body :is(.modal::before,.cmodal-handle,.modal-handle){display:none}
     
     <!-- Date Block -->
     <div style="text-align: center; width: 160px;">
-      <div id="cert-date" style="font-size: 1.2rem; color: #eae6d9; border-bottom: 1px solid #737063; padding-bottom: 5px;">--/--/----</div>
-      <div style="font-size: 0.75rem; color: #737063; margin-top: 6px; text-transform: uppercase; letter-spacing: 1px;">Date of Issue</div>
+      <div id="cert-date" style="font-size: 1.2rem; color: var(--text-primary); border-bottom: 1px solid #737063; padding-bottom: 5px;">--/--/----</div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 1px;">Date of Issue</div>
     </div>
     
     <!-- Red Stamp (Hanko Seal) -->
@@ -3796,8 +3833,8 @@ html body :is(.modal::before,.cmodal-handle,.modal-handle){display:none}
 
     <!-- Signature Block -->
     <div style="text-align: center; width: 160px;">
-      <div style="font-family: 'Brush Script MT', cursive; font-size: 2.2rem; color: #eae6d9; border-bottom: 1px solid #737063; padding-bottom: 5px; line-height: 0.8;">Buddha</div>
-      <div style="font-size: 0.75rem; color: #737063; margin-top: 6px; text-transform: uppercase; letter-spacing: 1px;">Village Owner</div>
+      <div style="font-family: 'Brush Script MT', cursive; font-size: 2.2rem; color: var(--text-primary); border-bottom: 1px solid #737063; padding-bottom: 5px; line-height: 0.8;">Buddha</div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 1px;">Village Owner</div>
     </div>
   </div>
   
@@ -7846,18 +7883,15 @@ async function getTotalFocusHours(forceRefresh) {
 // lastSeenAnnouncement won't match the new ID) will see it once again; users
 // who already saw an older one won't see it a second time for that same ID.
 // ═══════════════════════════════════════════════════════════
-const CURRENT_ANNOUNCEMENT_ID = 'patha-playlists';
+const CURRENT_ANNOUNCEMENT_ID = 'v6-new-year-2027';
 const CURRENT_ANNOUNCEMENT = {
-  title: '▶️ New Update: "Playlists" section in Patha!',
-  body: `The top of the <b>Patha 📚</b> tab now has two options: <b>Courses | Playlists</b>. Paste any YouTube playlist link and it is arranged <b>lecture by lecture</b> with thumbnails, upload dates and durations.<br><br>
-    ✅ Tap ✓ after watching a lecture to mark it <b>Complete</b><br>
-    📂 Playlists are boxed by <b>Exam and Subject</b>, with <b>In progress / Completed</b> kept separate<br>
-    ↕️ Sort by exam name, newest or oldest, and progress<br>
-    ▶️ "Continue" opens the next lecture directly on YouTube<br>
-    📈 A separate card shows your progress, streak and total watch time<br><br>
-    <b>Everyone can see a playlist someone adds, but progress is private. No one can see anyone else's progress.</b> 🔒<br>
-    The first time you add a playlist you need a YouTube API key. Enter it once and it is saved for everyone.<br><br>
-    Go to the Patha tab and try adding a playlist! 🌿`
+  title: '🎉 Happy New Year 2027! VidyaMura 6.0 is here',
+  body: `A new year, a new Village. <b>VidyaMura</b> has moved from <b>V5.0 to V6.0</b>. 🌿<br><br>
+✨ <b>Fresh glass design</b> with soft ambient light<br>
+☀️ <b>A clearer light theme</b> that is easier to read<br>
+🧭 <b>New bottom tab bar</b> and better back button support<br>
+🌅 <b>Daily greeting</b> with your streak and yesterday's progress<br>
+Here's to a focused and successful year. <b>Happy studying!</b> ⛩️`
 };
 let featureAnnouncementChecked = false;
 function checkFeatureAnnouncement() {
@@ -12098,8 +12132,8 @@ async function updateReportCard() {
   const taskHoursPct = Math.min(100, Math.round((totalHours / totalCreatedHours) * 100));
 
   // % ডাটা বসানো হচ্ছে
-  document.getElementById('rc-task-done').innerHTML = `${totalDone} <span style="font-size:0.65rem; color:#737063;">(${taskDonePct}%)</span>`;
-  document.getElementById('rc-task-hours').innerHTML = `${totalHours.toFixed(1)}h <span style="font-size:0.65rem; color:#737063;">(${taskHoursPct}%)</span>`;
+  document.getElementById('rc-task-done').innerHTML = `${totalDone} <span style="font-size:0.65rem; color:var(--text-muted);">(${taskDonePct}%)</span>`;
+  document.getElementById('rc-task-hours').innerHTML = `${totalHours.toFixed(1)}h <span style="font-size:0.65rem; color:var(--text-muted);">(${taskHoursPct}%)</span>`;
 
   // 3. Efficiency Formula: (Task Done / Task Hours) * 100
   let efficiency = 0;
